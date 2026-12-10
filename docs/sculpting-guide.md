@@ -12,7 +12,7 @@ npm run dev
 ```
 
 Open `/module-showcase/` on the address Hugo prints. The workshop shows all 18
-modules, three hero directions, and two service collections. Search filters the
+modules, three hero directions, and three service collections. Search filters the
 displayed previews. Native anchor links and all previews remain usable without
 JavaScript.
 
@@ -74,7 +74,8 @@ invalid IDs, and publicly selected showcase-only modules fail the build.
 
 The default hero emphasizes the host. `variant: gm` emphasizes the practitioner,
 and `variant: adventure` leads with the story. The `services` module offers
-`variant: extended` for six potential formats, explicitly subject to consultation.
+`variant: extended` for three prepared variations of the same evening and
+`variant: other` for team or remote requests, each subject to consultation.
 
 ## Edit once, reuse across pages
 

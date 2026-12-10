@@ -20,14 +20,16 @@ provider configuration have not been verified.
 ## Local checks
 
 On December 10, 2026, after streamlining the homepage funnel (8 sections),
-main navigation (4 items), consultation form UX, and subpage copy—alongside
-locking the site to the dark theme, removing visible demo flags, adding the
-GitHub Pages artifact-indexing wait, enforcing `INTAKE_BACKEND=disabled` on
-`remote` (R03), and making `INTAKE_CONTACT_EMAIL` optional for Cloudflare
-intake—the complete verification suite (`npm run test:all`, including `check`,
-`test:intake` with 67 passing tests, and `test:hosting`) passed cleanly
-against the local working tree with Hugo 0.171.2, Dart Sass 1.108.2, and
-Node 22.22.3.
+main navigation (4 items), consultation form UX (requiring only contact, area,
+and headcount, with optional experience/vision fields and adventure pre-fill),
+and subpage copy (consolidating `/for-your-table/` into `/experience/` and
+updating `services` to `extended` and `other` variants)—alongside locking the
+site to the dark theme, removing visible demo flags, adding the GitHub Pages
+artifact-indexing wait, enforcing `INTAKE_BACKEND=disabled` on `remote` (R03),
+and making `INTAKE_CONTACT_EMAIL` optional for Cloudflare intake—the complete
+verification suite (`npm run test:all`, including `check`, `test:intake` with
+68 passing tests, and `test:hosting`) passed cleanly against the local working
+tree with Hugo 0.171.2, Dart Sass 1.108.2, and Node 22.22.3.
 Output checks confirmed both profiles had disabled intake, noindex, and no sitemap;
 the internal guide appeared only in the exemplar. The Storyscape homepage used the
 current artwork and the remote homepage showed the Wayfarer Table identity. This
