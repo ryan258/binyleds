@@ -172,8 +172,11 @@ def audit() -> list[str]:
 
     parsed_pages: dict[Path, PageParser] = {}
     for page in sorted(PUBLIC.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        if re.search(r'http-equiv=["\']?refresh', text, re.IGNORECASE):
+            continue  # ponytail: Hugo alias stubs only redirect; their target page is audited.
         parser = PageParser()
-        parser.feed(page.read_text(encoding="utf-8"))
+        parser.feed(text)
         parsed_pages[page.resolve()] = parser
 
         relative = page.relative_to(PUBLIC).as_posix()

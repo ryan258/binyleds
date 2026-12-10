@@ -1,56 +1,75 @@
 ---
 title: The Private Storyscape
+searchTitle: What a private tabletop evening looks like in Northwest Arkansas
 eyebrow: A private in-home tabletop adventure
-lede: Invite the people you want to play with. I shape the adventure around your guests and guide the evening so you can sit down with them.
-description: See how a private Storyscape adventure begins, how guests make choices, and how first-time players can join in.
+lede: One guided evening at your table, for three to six players including you. Here is how it begins.
+description: See how a private tabletop adventure begins at a home in Bentonville or Northwest Arkansas, what the guide brings, what the host provides, and who it suits.
 heroImage: images/experience-hero.webp
 heroArtwork: prepared-table
+aliases: [/for-your-table/]
 toc: true
 showCta: true
 weight: 10
 ---
 
-## Your gathering shapes the adventure
+## How an evening begins
 
-The Private Storyscape is one guided evening at your table. Tell me what
-brings the group together, how familiar they are with tabletop games, and what
-they’d enjoy. A table of curious first-time players might start with a gentle
-mystery. An experienced group might want room to follow a lead of their own.
-
-{{< callout title="The promise" tone="signature" >}}
-You invite the guests. The world arrives prepared.
+{{< callout title="The opening scene" tone="signature" >}}
+Once a year, the Lantern Bay lighthouse shines inland. Tonight its beam has
+lit a path no one remembers building. Do you follow the light, or find out who
+lit it?
 {{< /callout >}}
 
-## What I can prepare
+What happens next is up to the table. For example:
 
-I’ll confirm what’s included in your evening before you decide. Depending on
-your group and the agreed story, that may include:
+- **A guest:** “I want to climb up and see who’s in the lighthouse.”
+- **Me:** “The door at the base is unlocked, and fresh wax is dripping down the stairs. What do you do?”
+- **Another guest:** “I’m not sure what I’m allowed to do.”
+- **Me:** “Anything you’d try in real life. Follow your friend up, or look around the shore first?”
 
-- A focused adventure created for the group
-- Ready-to-play characters or help making your own
-- A welcoming introduction for first-time players
+That’s the whole game. I describe the scene, you decide what to do, and I
+handle the rules as they come up. You can speak in character or in everyday
+words, ask a question at any point, or pass a turn.
+
+## What I bring
+
+I confirm what’s included before you decide. Depending on your group, that can
+mean:
+
+- An adventure written around the people coming
+- Ready-to-play characters, or help making your own
 - Rules guidance as questions come up
-- A pace that gives guests room to ask questions and make choices
-- Maps, music, miniatures, and selected physical details where useful
-- A self-contained story with a clear opening and ending
+- Maps, music, miniatures, and other details where they help the story
+- A story with a clear opening and a real ending, in about three hours
 
-{{< callout title="How an evening might begin" >}}
-A lighthouse is shining inland. Its beam reveals a path no one remembers
-building. Do you follow the light, or find out who lit it?
-{{< /callout >}}
+## What you provide
 
-## What guests experience
+- Three to six players, yourself included
+- A table with room for everyone and decent light
+- A few notes on who’s coming and what would help them settle in
 
-I describe a scene and ask what your characters do. You can speak in character
-or describe your choice in everyday words. I explain the rules as they come up
-and give people time to ask a question or pass a turn. The choices you make
-together change what happens next.
+Don’t buy equipment beforehand. I’ll tell you if anything is needed. When play
+begins, you sit down with your guests while I guide the story.
 
-## What the host does
+## Will this suit my group?
 
-Bring the people, share what would help them settle in, and tell me what the
-room is like. I’ll confirm the details with you before the evening. When play
-begins, you can join your guests while I guide the story.
+**Mixed groups work well.** Some guests may know the rules by heart while
+others are seeing a character sheet for the first time. I start with a choice
+everyone can understand. Experienced players get room to investigate and
+improvise without becoming an unofficial second game master. If you’re
+usually the one running the game, this is your chance to play.
 
-{{< action url="/consultation/" label="Discuss your gathering" >}}
+**Quieter guests are welcome.** Nobody has to perform. A guest can watch a
+scene, describe a choice in one sentence, or pass a turn. Tell me ahead of
+time if someone would like more guidance or a quieter way to take part.
 
+**Occasions fit naturally.** A birthday, a reunion, friends visiting from out
+of town, a first get-together with new neighbors after a move to Northwest
+Arkansas, or an ordinary evening made memorable. The occasion doesn’t need a
+theme.
+
+**Some events need a different format.** A large public event, a drop-in
+crowd, a rules tournament, a children’s entertainment booking, or a party where
+the game is meant to stay in the background. If your plans look like that, say
+so when you write, and I’ll tell you honestly whether this would suit your
+guests.

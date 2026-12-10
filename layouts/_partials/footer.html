@@ -15,7 +15,6 @@
         <li><a href="{{ "services/" | relURL }}">Services and formats</a></li>
         <li><a href="{{ "adventures/" | relURL }}">Adventure ideas</a></li>
         <li><a href="{{ "how-it-works/" | relURL }}">How it works</a></li>
-        <li><a href="{{ "for-your-table/" | relURL }}">For your table</a></li>
         <li><a href="{{ "questions/" | relURL }}">Questions</a></li>
       </ul>
     </div>
@@ -23,9 +22,8 @@
     <div>
       <p class="footer-heading">Begin</p>
       <ul class="footer-links">
-        <li><a href="{{ site.Params.consultationPath | relURL }}">{{ partial "consultation-link-label.html" (dict "url" site.Params.consultationPath "label" "Request a consultation") }}</a></li>
+        <li><a href="{{ site.Params.consultationPath | relURL }}">{{ partial "consultation-link-label.html" (dict "url" site.Params.consultationPath "label" "Ask about an evening") }}</a></li>
         <li><a href="{{ "about/" | relURL }}">About the approach</a></li>
-        {{ if site.Params.includeInternalGuides }}<li><a href="{{ "brand-guide/" | relURL }}">Brand guide</a></li>{{ end }}
         <li><a href="{{ "privacy/" | relURL }}">Privacy</a></li>
         {{ if hugo.IsServer }}{{ with site.GetPage "/module-showcase" }}<li><a href="{{ .RelPermalink }}">Local module workshop</a></li>{{ end }}{{ end }}
       </ul>
