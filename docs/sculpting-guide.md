@@ -1,6 +1,6 @@
 # Sculpting a specialist site
 
-The Storyscape homepage assembles 8 sections from a registry of 18 modules.
+The Storyscape homepage assembles 7 sections from a registry of 18 modules.
 To build a smaller site, select the sections that serve its offer and adapt
 the copy and identity. Wayfarer Table is a fictional example with four
 homepage sections and a separate identity.
@@ -102,8 +102,8 @@ registered template with valid content appears automatically.
 
 New service or campaign pages use `layout: modular`, the normal title/eyebrow/lede
 front matter, and a `sections` list. Their page hero supplies the h1. If a hero
-module is also selected, it renders as h2. See `content/services/index.md`,
-`content/adventures/index.md`, and `content/gatherings/index.md` for working examples.
+module is also selected, it renders as h2. See `content/adventures/index.md` for a
+working example.
 
 ## What is real and what is illustrative
 

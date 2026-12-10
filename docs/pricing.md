@@ -36,10 +36,10 @@ Use the [Lantern Bay scope example](../examples/lantern-bay/02-scope.md). Explai
 what is included, what is optional, practical needs, the date and time, total
 quoted cost, and the point at which a reservation becomes confirmed. Any deposit,
 refund, or cancellation terms must be owner-approved and shared before agreement.
-The Services comparison offers three starting points for discussion: a first
-adventure, an occasion to remember, and a continuing story. Discuss the practical
+The experience overview offers three starting points for discussion: a first
+game, a birthday or reunion, and a continuing story. Discuss the practical
 guest count, duration, materials, and availability for the actual gathering.
-[Services page](../content/services/index.md) · [Comparison copy](../data/home.yaml)
+[Experience page](../content/experience/index.md#prepared-for-your-group) · [Comparison copy](../data/home.yaml)
 
 ## Decide deliberately
 

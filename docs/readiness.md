@@ -19,11 +19,12 @@ provider configuration have not been verified.
 
 ## Local checks
 
-On December 10, 2026, after streamlining the homepage funnel (8 sections),
-main navigation (4 items), consultation form UX (requiring only contact, area,
+On December 10, 2026, after streamlining the homepage funnel (7 sections),
+main navigation (5 items), consultation form UX (requiring only contact, area,
 and headcount, with optional experience/vision fields and adventure pre-fill),
-and subpage copy (consolidating `/for-your-table/` into `/experience/` and
-updating `services` to `extended` and `other` variants)—alongside locking the
+and subpage copy (consolidating `/for-your-table/` and `/services/` into
+`/experience/`, rewriting `/gatherings/` as an editorial page, and adding D&D
+and tabletop DM framing with a footer `trademarkNotice`)—alongside locking the
 site to the dark theme, removing visible demo flags, adding the GitHub Pages
 artifact-indexing wait, enforcing `INTAKE_BACKEND=disabled` on `remote` (R03),
 and making `INTAKE_CONTACT_EMAIL` optional for Cloudflare intake—the complete

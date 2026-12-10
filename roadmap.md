@@ -9,16 +9,18 @@ and enhancement registers.
 ## Current local foundation
 
 The repository contains a theme-free Hugo site locked to the dark theme, a
-streamlined 8-section homepage funnel with 4-item navigation, consolidated
-subpages (`/for-your-table/` aliased into `/experience/`), module contracts
-(`services` `extended` and `other` variants) and a local workshop, three build
-profiles, a Storyscape brand kit with responsive artwork, polished client-facing
-copy (with public AI-generation notices and demo banners removed), and shared
-inquiry rules (requiring only contact, area, and headcount on first inquiry,
-with optional adventure pre-fill). The optional Cloudflare inbox (supporting
-private contact without publishing an email address) and the private Lantern Bay
-session-copy command are in place. The exemplar and remote static builds have
-focused local evidence; see readiness for the limits.
+streamlined 7-section homepage funnel with 5-item navigation, consolidated
+subpages (`/for-your-table/` and `/services/` aliased into `/experience/`, and
+`/gatherings/` as a focused editorial page), D&D and tabletop framing with a
+footer trademark notice, module contracts (`services` `extended` and `other`
+variants) and a local workshop, three build profiles, a Storyscape brand kit
+with responsive artwork, polished client-facing copy (with public AI-generation
+notices and demo banners removed), and shared inquiry rules (requiring only
+contact, area, and headcount on first inquiry, with optional adventure
+pre-fill). The optional Cloudflare inbox (supporting private contact without
+publishing an email address) and the private Lantern Bay session-copy command
+are in place. The exemplar and remote static builds have focused local
+evidence; see readiness for the limits.
 
 ## Next: verify and make the example easy to use
 
