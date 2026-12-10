@@ -16,10 +16,12 @@
         <em>{{ $data.line_two }}</em>
       {{ if .showcase }}</h2>{{ else }}</h1>{{ end }}
       <p class="home-hero__lede">{{ $data.lede }}</p>
+      {{ with $data.facts }}<ul class="home-hero__facts">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
       <div class="button-row">
         <a class="button button--primary" href="{{ $primary.url | relURL }}">{{ $primary.label }}</a>
         <a class="text-link" href="{{ $secondary.url | relURL }}">{{ $secondary.label }} <span aria-hidden="true">&rarr;</span></a>
       </div>
+      {{ with $data.note }}<p class="home-hero__note">{{ . }}</p>{{ end }}
       {{ if not $artwork }}<p class="signature-line">{{ $data.signature }}</p>{{ end }}
     </div>
 

@@ -1,16 +1,19 @@
 ---
-title: Private tabletop adventures for your gathering
-eyebrow: The Private Storyscape
-lede: The Private Storyscape is a single evening shaped around the people you invite. Bring a first game, a birthday, or another reason to gather, and we can talk about what would fit.
-description: Explore a guided private tabletop adventure, ways to welcome first-time players, and possible formats to discuss with Binyled’s Storyscape.
+title: One guided evening at your home
+searchTitle: Private tabletop game nights at home in Northwest Arkansas
+eyebrow: Services
+lede: A private tabletop adventure for your friends. What changes is how I prepare it for them.
+description: One private, guided tabletop evening at your home in Northwest Arkansas, prepared for first-time players, celebrations, or a group that wants to continue.
 layout: modular
 heroImage: images/experience-hero.webp
+compactHero: true
 sections:
   - module: services
     id: services
     variant: extended
-  - module: packages
-    id: packages
+  - module: services
+    id: other-requests
+    variant: other
   - module: comfort
     id: comfort
   - module: closing

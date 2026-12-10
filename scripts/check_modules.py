@@ -120,8 +120,8 @@ def main():
             raise AssertionError("parser.modules == [('hero', 'hero'), ('faq', 'questions'), ('services', 'services'),\n                                  ('services', 'more-services'), ('closing', 'closing')]")
         if not 'Your friends.' in (output / 'index.html').read_text():
             raise AssertionError("'Your friends.' in (output / 'index.html').read_text()")
-        if not 'A remote table' in (output / 'index.html').read_text():
-            raise AssertionError("'A remote table' in (output / 'index.html').read_text()")
+        if not 'For a first game' in (output / 'index.html').read_text():
+            raise AssertionError("'For a first game' in (output / 'index.html').read_text()")
         cases = [(hero + '  - module: mystery\n', 'Unknown section module'), (hero + '  - module: services\n    id: hero\n', 'Invalid or duplicate section id'), (hero + '  - module: services\n    id: main-content\n', 'Invalid or duplicate section id'), (hero + '  - module: services\n    id: hero-title\n', 'Invalid or duplicate section id'), (hero + '  - module: services\n    variant: missing\n', 'Unknown variant'), (hero + '  - module: trust\n', 'showcase-only'), (hero + '  - module: booking\n', 'showcase-only'), ('  - module: hero\n    enabled: false\n', 'exactly one enabled hero'), ('  - module: services\n' + hero, 'exactly one enabled hero')]
         for entries, message in cases:
             composition(entries)

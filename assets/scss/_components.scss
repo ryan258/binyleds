@@ -195,6 +195,22 @@ html[data-theme="light"] .page-hero::before {
   line-height: 1.7;
 }
 
+.home-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin: -0.6rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.home-hero__note {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .home-hero .signature-line {
   margin-top: 2.5rem;
   margin-bottom: 0;
@@ -627,6 +643,10 @@ html[data-theme="light"] .section--parchment {
   background-size: cover;
   background-position: center;
   opacity: 0.22;
+}
+
+.page-hero--compact {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
 }
 
 .page-hero__grid {

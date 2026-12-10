@@ -5,7 +5,7 @@
     {{- if not $artwork -}}{{- errorf "Unknown hero artwork %q on %s" . $.RelPermalink -}}{{- end -}}
   {{- end -}}
 {{- end -}}
-<header class="page-hero section-pad{{ if $artwork }} page-hero--artwork{{ else if site.Params.storyscapeArtwork }} page-hero--text-only{{ end }}"{{ with .Params.heroImage }} style="--hero-photo: url('{{ . | relURL }}')"{{ end }}>
+<header class="page-hero section-pad{{ if $artwork }} page-hero--artwork{{ else if site.Params.storyscapeArtwork }} page-hero--text-only{{ end }}{{ if .Params.compactHero }} page-hero--compact{{ end }}"{{ with .Params.heroImage }} style="--hero-photo: url('{{ . | relURL }}')"{{ end }}>
   <div class="shell page-hero__grid">
     <div class="page-hero__copy">
       {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}

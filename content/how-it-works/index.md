@@ -1,8 +1,9 @@
 ---
 title: How to plan a private tabletop adventure
+searchTitle: How to plan a private tabletop evening in Northwest Arkansas
 eyebrow: How it works
 lede: Tell me who’s coming and when. Agree on a plan and price. Then pull up a chair and play while I run the story.
-description: Three steps from first message to final scene. Share your guests and a possible date, agree on a plan and quote, then play alongside your friends.
+description: Three steps to a private tabletop evening at home in Bentonville or Northwest Arkansas. Share the basics, agree on a quote, then play with your friends.
 heroImage: images/how-it-works-hero.webp
 heroArtwork: world-in-the-details
 toc: true
@@ -32,6 +33,21 @@ I reply with what fits your group, your room, and your schedule: timing,
 what’s included, and the full price. If the date or format won’t work, I’ll
 tell you plainly.
 
+{{< callout title="Example reply · every group’s details differ" >}}
+**Proposed timing:** Saturday, 6:30 to 9:30 p.m. I arrive at 6:00 to set up.
+
+**What I’ll bring:** the adventure, five ready-to-play characters, maps, dice, and music.
+
+**What you’ll provide:** a table that seats everyone, good light, and a few minutes to show me the room.
+
+**Full price:** the total for your evening and everything it covers.
+
+**To confirm:** reply to accept the plan and quote, and I’ll hold the date.
+{{< /callout >}}
+
+Before you accept, the [host’s checklist]({{< relref "host-guide" >}}) lists
+what to confirm.
+
 Once you say yes, I write the story, an opening choice anyone can grasp in
 seconds, and any characters or materials we agreed on.
 
@@ -43,5 +59,3 @@ always welcome.
 
 Their choices carry the story to its ending. If the table wants another
 chapter, we can talk about what comes next.
-
-{{< action url="/consultation/" label="Request a private consultation" >}}

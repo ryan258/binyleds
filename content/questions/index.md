@@ -1,8 +1,9 @@
 ---
 title: Questions about your private tabletop evening
+searchTitle: Questions about private tabletop evenings in Northwest Arkansas
 eyebrow: Practical answers
 lede: What your guests need, what I bring, and how the date and price get settled.
-description: Answers about guests, experience level, location, pricing, preparation, and the private Storyscape consultation.
+description: Answers about guests, experience, travel, pricing, and preparation for a private tabletop evening at home in Bentonville and Northwest Arkansas.
 showCta: true
 weight: 50
 ---
@@ -45,8 +46,15 @@ reflects your group size, your location, and what I prepare.
 {{< /faq >}}
 
 {{< faq question="Where do you travel?" >}}
-Homes in Bentonville and across Northwest Arkansas. I’ll confirm the date,
-location, and any travel details with you directly.
+Homes in Bentonville, Rogers, Springdale, Fayetteville, and nearby towns
+across Northwest Arkansas. Not sure whether your town counts? Ask, and I’ll
+confirm the date, location, and any travel details with you directly.
+{{< /faq >}}
+
+{{< faq question="We’re new to Northwest Arkansas. Is this a good way to meet people?" >}}
+Yes. Invite neighbors, coworkers, or the friends of friends you keep meaning to
+know better. The story gives everyone something to do together, so nobody has
+to carry the small talk.
 {{< /faq >}}
 
 {{< faq question="Can the story reflect a birthday or other occasion?" >}}

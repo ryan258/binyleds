@@ -1,6 +1,6 @@
 ---
 title: Binyled’s Storyscape
-searchTitle: Private in-home tabletop adventures in Northwest Arkansas
+searchTitle: Private in-home tabletop adventures in Bentonville and Northwest Arkansas
 # Remove entries or set enabled: false to sculpt this composition here.
 sections:
   - module: hero

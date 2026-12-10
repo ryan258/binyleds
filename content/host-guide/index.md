@@ -1,57 +1,38 @@
 ---
-title: A host’s checklist for a private tabletop evening
+title: A host’s checklist
+searchTitle: A host’s checklist for a tabletop game night at home in Northwest Arkansas
 eyebrow: Plan your gathering
-lede: Start with who’s coming, a possible date, and the general location. You can work out the story and the room together during consultation.
-description: Plan your guest list, timing, room, and the kind of story your group would enjoy. Bring a few simple details to a private consultation.
+lede: Short lists to check on your phone. Don’t buy equipment or rearrange the house first. I’ll tell you what’s actually needed.
+description: What to have before you inquire, what to confirm before you say yes, and what to set up before guests arrive for a private Storyscape evening.
 toc: true
 showCta: true
 ---
 
-## Start with your people
+## Before you inquire
 
-Make a rough guest list and note whether the group is new to roleplaying,
-experienced, or a mixture. Share what brings these people together and what
-sort of evening they tend to enjoy. An approximate number is enough to start;
-we’ll confirm what fits your space during our consultation.
+- A rough guest count, yourself included. Three to six works best.
+- A possible date or two
+- Your city or area
 
-## Describe the evening
+That’s enough to send. Everything else can come up in the conversation.
 
-A birthday, reunion, or ordinary night with friends can each suggest a different
-pace. Bring a preferred date or a few possibilities, plus any timing constraints.
-Confirm the date and duration directly before making plans with guests.
+## Before you say yes
 
-Think about the atmosphere your guests would enjoy. They might like a playful
-adventure, a gentle mystery, or a more dramatic story.
+Check that the reply covers:
 
-## Consider the room
+- The date, location, start time, and group size
+- What I’ll bring and what you’ll provide
+- The full price, including any travel
+- Payment and cancellation details
+- The game system, if a particular one matters to you
 
-Be ready to describe the intended location, seating, table space, lighting, and
-anything that may affect hearing or moving around the room. Setup needs, travel,
-and materials are agreed once the format is understood.
+## Before guests arrive
 
-Avoid buying equipment or rearranging the house before discussing what is
-actually needed.
-
-## Make comfort part of the plan
-
-Ask guests privately about any themes they would prefer to avoid and practical
-arrangements that would help them participate. Share only what is useful and
-what they are comfortable having passed along. A diagnosis or personal history
-is not required to discuss an access need.
-
-Bring questions about breaks, explanations, and how guests can pause or raise
-a concern during play.
-
-## Leave with clear expectations
-
-Before committing, confirm:
-
-- The date, location, timing, and agreed group size.
-- The story approach and game system, if a particular one matters to you.
-- What preparation, materials, and on-the-night guidance are included.
-- The price, any travel costs, and payment and cancellation details.
-- What you and your guests need to do beforehand.
-
-An inquiry starts the conversation. A reservation requires direct agreement.
-
-{{< action url="/consultation/" label="Bring your gathering into the conversation" >}}
+- **Seating:** a table with a chair for everyone, close enough to hear each other
+- **Light:** enough to read a character sheet
+- **Sound:** a room where quieter voices won’t get lost
+- **Breaks:** a rough plan for food, drinks, and a pause midway
+- **Getting around:** stairs, parking, or anything about the room I should know
+- **Comfort:** ask guests privately about themes they’d rather avoid or anything
+  that would help them take part. Pass along only what they’re happy to share.
+  Nobody needs to share a diagnosis.

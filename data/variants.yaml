@@ -17,31 +17,30 @@ hero:
     signature: The most interesting part of the story is you.
 services:
   extended:
-    eyebrow: Possible starting points
-    title: What would your guests enjoy?
-    intro: The Private Storyscape starts with one evening at your table. These formats are starting points for our conversation, and we’ll confirm the right fit and details together.
+    eyebrow: The Private Storyscape
+    title: The same evening, prepared for your group
+    intro: >-
+      I bring the story, the rules, and whatever the table needs to play. You
+      bring three to six players, yourself included, for about three hours.
+      Each card below is that same evening, prepared for a different group.
     items:
-      - title: A private adventure
-        tag: A complete story
-        text: Ask about a self-contained adventure for a single gathering with friends.
-        link: {label: Discuss a private adventure, url: consultation/}
-      - title: An ongoing campaign
-        tag: A possible next chapter
-        text: Discuss whether a continuing story, recurring group, and regular schedule could fit.
-        link: {label: Discuss a continuing story, url: consultation/}
-      - title: A first game together
-        tag: For guests new to tabletop play
-        text: Ask how first-time players can try a simple opening choice and learn the rules as they go.
-        link: {label: Discuss a first session, url: consultation/}
-      - title: A celebration
-        tag: An occasion worth sharing
-        text: Explore how a birthday, reunion, or gathering could inform the adventure.
-        link: {label: Discuss an occasion, url: consultation/}
+      - title: For a first game
+        tag: New players
+        text: I open with a choice anyone can answer, explain rules only when they matter, and give people time to ask a question or pass a turn.
+      - title: For a celebration
+        tag: Birthdays and reunions
+        text: Tell me about the guest of honor or the reason you’re gathering. The story can nod to it without turning into a theme party.
+      - title: If the table wants more
+        tag: After the final scene
+        text: Every evening reaches a real ending. If your group wants another chapter, we can talk about a follow-up session or a regular schedule.
+  other:
+    eyebrow: Other requests
+    title: Something different in mind?
+    intro: I also consider team gatherings and remote play. Ask, and I’ll tell you plainly whether the format suits your group.
+    items:
       - title: A team gathering
-        tag: Colleagues around a table
-        text: Ask whether the group, venue, and purpose suit a shared roleplaying experience.
-        link: {label: Discuss a team event, url: consultation/}
+        tag: Colleagues
+        text: Tell me the group size, the venue, and what you hope the session does for the team.
       - title: A remote table
-        tag: A format to explore
-        text: Ask about the feasibility of playing online, including platform and access needs.
-        link: {label: Discuss remote play, url: consultation/}
+        tag: Online play
+        text: Tell me where everyone is and any platform or access needs to plan around.

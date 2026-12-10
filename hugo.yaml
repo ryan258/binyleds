@@ -33,7 +33,7 @@ menus:
     - name: Questions
       pageRef: /questions
       weight: 30
-    - name: Request a consultation
+    - name: Ask about an evening
       pageRef: /consultation
       weight: 40
       params:
@@ -49,6 +49,8 @@ params:
     - game master Bentonville
     - tabletop roleplaying Northwest Arkansas
     - in-home game night
+    - tabletop game night Fayetteville
+    - game master Rogers and Springdale
     - private in-home tabletop adventure
   favicon: favicon.ico
   appleIcon: apple-touch-icon.png
@@ -63,8 +65,8 @@ params:
   serviceName: The Private Storyscape
   serviceType: Private in-home tabletop roleplaying experience
   serviceAreaHeading: In your home
-  serviceAreaText: Bentonville and Northwest Arkansas, with each date and location confirmed privately.
-  areaServed: [Bentonville, Northwest Arkansas]
+  serviceAreaText: Bentonville, Rogers, Springdale, Fayetteville, and nearby Northwest Arkansas towns, with each date and location confirmed privately.
+  areaServed: [Bentonville, Rogers, Springdale, Fayetteville, Northwest Arkansas]
   defaultTheme: dark
   images:
     - images/storyscape/social-link.png

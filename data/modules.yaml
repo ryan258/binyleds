@@ -13,9 +13,9 @@ positioning:
   template: positioning
 services:
   title: Service collection
-  description: Three core approaches, plus a broader set of formats to discuss.
+  description: Three core approaches, the flagship evening, or other requests.
   template: cards
-  variants: [extended]
+  variants: [extended, other]
 packages:
   title: Package comparison
   description: Compare the shape of commissions without unapproved prices or inclusions.

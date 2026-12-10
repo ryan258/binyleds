@@ -9,6 +9,7 @@
         <p>{{ .premise }}</p>
         <p class="adventure-choice">{{ .choice }}</p>
         <p class="adventure-play">{{ .play }}</p>
+        <a class="text-link" href="{{ site.Params.consultationPath | relURL }}?adventure={{ .title | urlquery }}">Ask about this adventure<span class="sr-only">: {{ .title }}</span> <span aria-hidden="true">&rarr;</span></a>
       </article>
       {{ end }}
     </div>

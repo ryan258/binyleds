@@ -3,14 +3,16 @@ hero:
   line_one: You host the people.
   line_two: I host the world.
   lede: >-
-    One evening, one story, written for the friends around your table. I bring
-    the plot, the rules, and the pacing, so you get to play instead of plan.
+    I bring a private tabletop adventure to your home, teach the rules as we
+    play, and guide the story. You get to play alongside your friends.
+  facts: ["3–6 players, including you", About 3 hours, Bentonville and Northwest Arkansas]
   primary_cta:
-    label: Request a private consultation
+    label: Ask about an evening
     url: consultation/
   secondary_cta:
-    label: See how it works
-    url: "#process"
+    label: Explore the adventures
+    url: "#adventures"
+  note: I’ll reply with availability and a full quote before you decide.
   signature: I build the world. You shape the story.
 
 proof:
@@ -83,7 +85,7 @@ details:
       text: When the table wants more, the conversation can continue after the final scene.
 
 reassurance:
-  link: {label: See who the experience is for, url: for-your-table/}
+  link: {label: See who the experience is for, url: experience/}
   eyebrow: First-time and experienced players
   title: Everyone can start with a choice
   paragraphs:
@@ -119,7 +121,7 @@ location:
     Arkansas. Date, location, and travel fit are confirmed during consultation.
   link:
     label: See if the experience fits your table
-    url: for-your-table/
+    url: experience/
 
 closing:
   eyebrow: Ready when you are
@@ -129,7 +131,7 @@ closing:
     are enough. You’ll get availability, a plan, and a full quote. Nothing is
     owed until you say yes.
   cta:
-    label: Request a private consultation
+    label: Ask about an evening
     url: consultation/
 
 
@@ -145,7 +147,7 @@ services:
     - title: Your first table
       tag: New to roleplaying
       text: Give curious guests an approachable way into the game, with space to ask questions and learn through their own choices.
-      link: {label: Help new players feel at home, url: for-your-table/}
+      link: {label: Help new players feel at home, url: experience/}
     - title: A personal occasion
       tag: A reason to gather
       text: Bring a birthday, reunion, or long-awaited night with friends into the conversation. The occasion can shape the story without taking it over.
@@ -179,11 +181,11 @@ adventures:
       premise: Once a year, the lighthouse shines inland. Tonight, it has revealed a path no one remembers building.
       choice: Follow the light, or find out who lit it?
       play: For guests who enjoy exploration and shared discoveries.
-    - title: The Midnight Invitation
+    - title: The Letter in Cutter’s Spring
       number: "02"
-      tone: Mystery · Conversation
-      premise: Every guest at a secluded manor has received the same invitation. The host insists they never sent it.
-      choice: Trust your fellow guests, or keep your own counsel?
+      tone: Mystery · Ozark folklore
+      premise: Deep in an Ozark hollow, a spring gives back whatever was dropped into it a century ago. This morning it returned a sealed letter addressed to one of you.
+      choice: Open it now, or find out who sent it first?
       play: For a table drawn to clues, characters, and lively discussion.
     - title: One Very Inconvenient Dragon
       number: "03"
@@ -191,7 +193,7 @@ adventures:
       premise: A dragon has claimed the town bridge. It wants neither gold nor a fight. It wants someone to hear its complaint.
       choice: Bargain, investigate, or attempt something unreasonable?
       play: For friends who enjoy improvisation and unexpected solutions.
-  link: {label: Start with one of these or your own idea, url: consultation/}
+  link: {label: I have my own idea, url: consultation/}
 
 gallery:
   eyebrow: At the table
@@ -235,7 +237,7 @@ resources:
     - title: First time at the table?
       tag: Welcome new players
       text: See how guests with different experience levels can share the same adventure.
-      link: {label: Find your place at the table, url: for-your-table/}
+      link: {label: Find your place at the table, url: experience/}
 
 faq:
   eyebrow: Quick answers
@@ -249,6 +251,8 @@ faq:
       answer: It depends on group size, location, and what I prepare. You’ll see the full quote, and everything it covers, before you commit.
     - question: Can the story fit an occasion or theme?
       answer: Yes. Tell me the occasion, the mood, and any ideas your group already has. The story makes room for them without turning into a theme party.
+    - question: We’re new to Northwest Arkansas. Is this a good way to meet people?
+      answer: Yes. Invite neighbors, coworkers, or the friends of friends you keep meaning to know better. The story gives everyone something to do together, so nobody has to carry the small talk.
     - question: Does an inquiry reserve a date?
       answer: No. It starts a conversation. Your date is held once you’ve accepted the plan and quote.
   link: {label: Read all the practical answers, url: questions/}
