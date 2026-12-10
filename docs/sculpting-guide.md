@@ -1,6 +1,6 @@
 # Sculpting a specialist site
 
-The Storyscape homepage assembles 16 sections from a registry of 18 modules.
+The Storyscape homepage assembles 8 sections from a registry of 18 modules.
 To build a smaller site, select the sections that serve its offer and adapt
 the copy and identity. Wayfarer Table is a fictional example with four
 homepage sections and a separate identity.
@@ -143,7 +143,7 @@ provider before removing that restriction.
    files outside `assets/`, subject to its generated-file exceptions. Check
    the output inventory before publishing.
 7. Build the selected profile and review the generated site. Desktop and
-   mobile checks in both themes complement the HTML audit.
+   mobile viewport checks complement the HTML audit.
 
 The production bible, brand skill, and HTML brand guide describe the Storyscape
 identity. Choose modules for the new site's audience and offer.

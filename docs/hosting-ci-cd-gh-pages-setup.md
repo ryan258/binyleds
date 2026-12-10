@@ -1,7 +1,7 @@
 # Hosting and CI configuration
 
 This document describes the repository's build and hosting configuration as of
-2026-11-14. The active host, deployment revision, and provider settings still
+2026-12-10. The active host, deployment revision, and provider settings still
 need owner confirmation. See [site operations](site-operations.md) for intake
 setup, cutover, and recovery.
 
@@ -40,17 +40,20 @@ including absolute links to the same site.
 The [Actions workflow](../.github/workflows/build.yml) runs site and module
 checks, intake tests, and hosting fixture builds for pull requests and pushes
 to `main`. On `main`, the dependent `deploy-staging` job builds the exemplar at
-`/binyleds/`, audits the output with that base URL and `--expect-noindex`, then
-uploads and deploys a Pages artifact. This configuration can publish the mirror
-after an owner push to `main` when GitHub Pages is enabled.
+`/binyleds/`, audits the output with that base URL and `--expect-noindex`,
+uploads the Pages artifact, polls until GitHub indexes the artifact metadata,
+and deploys it. This configuration can publish the mirror after an owner push
+to `main` when GitHub Pages is enabled.
 
 Netlify production requires `INTAKE_CONTACT_EMAIL` in its build environment.
 Verify native Forms capture and notifications on Netlify before relying on that
-path. Preview and branch deployments serve the disabled consultation demo.
+path. Preview and branch deployments serve the disabled consultation form.
 
-Cloudflare requires separate production and preview D1 bindings. Each database
-needs an immutable marker that matches its runtime `INTAKE_ENV`. Missing or
-mismatched markers block intake, notifications, and operator access.
+Cloudflare builds allow omitting `INTAKE_CONTACT_EMAIL` to keep the contact
+address off the public site. Cloudflare requires separate production and preview
+D1 bindings. Each database needs an immutable marker that matches its runtime
+`INTAKE_ENV`. Missing or mismatched markers block intake, notifications, and
+operator access.
 
 ## Local verification and release
 

@@ -8,12 +8,15 @@ and enhancement registers.
 
 ## Current local foundation
 
-The repository contains a theme-free Hugo site, module contracts and a local
-workshop, three build profiles, a Storyscape brand kit with responsive artwork,
-polished client-facing copy (with public AI-generation notices removed), and
-shared inquiry rules. The optional Cloudflare inbox and the private Lantern
-Bay session-copy command are in place. The exemplar and remote static builds
-have focused local evidence; see readiness for the limits.
+The repository contains a theme-free Hugo site locked to the dark theme, a
+streamlined 8-section homepage funnel with 4-item navigation, module contracts
+and a local workshop, three build profiles, a Storyscape brand kit with
+responsive artwork, polished client-facing copy (with public AI-generation
+notices and demo banners removed), and shared inquiry rules. The optional
+Cloudflare inbox (supporting private contact without publishing an email
+address) and the private Lantern Bay session-copy command are in place. The
+exemplar and remote static builds have focused local evidence; see readiness
+for the limits.
 
 ## Next: verify and make the example easy to use
 

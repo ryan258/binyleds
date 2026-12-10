@@ -1,31 +1,33 @@
 # Readiness ledger
 
-Updated November 23, 2026 against the local working tree. Implementation below
+Updated December 10, 2026 against the local working tree. Implementation below
 describes the source in this checkout. The active host, live intake, and
 provider configuration have not been verified.
 
 | Area | What exists | What still needs acceptance |
 | --- | --- | --- |
 | Profiles | Storyscape exemplar, client profile, and fictional Wayfarer Table | Exact hosted toolchain and client/host outputs; remote profile caveats below |
-| Modules and artwork | Recursive module contracts; illustrated brand kit and responsive Storyscape photos | Full variant/negative fixtures when needed; rendered review across viewports and themes |
+| Modules and artwork | Recursive module contracts; illustrated brand kit and responsive Storyscape photos | Full variant/negative fixtures when needed; rendered review across desktop and mobile viewports |
 | Release output | Required routes and declared static assets; temporary image mount exclusions | Close the inventory gaps below before relying on it as a publish boundary |
 | Inquiry storage | Shared validation, UUID receipts, duplicate and conflict handling | Chosen Pages runtime, real Turnstile, and isolated D1 bindings; all three migrations and matching marker |
 | Notifications | Separate delivery state, REST `reply_to`, manual retry | Provider acceptance, receipt at the verified operator mailbox, and working Reply-To |
 | Operator inbox | Authenticated list/read/status, numbered selectors, revision checks | End-to-end private operation, status conflicts, notification recovery, and a scratch restore |
 | Visitor recovery | Download/restore draft, receipt reference, field and conflict errors | File round trip in a real browser; privacy notice version gap below |
-| Accessibility | Theme control, native reduced-motion support, focus and help/error affordances | Keyboard, zoom, screen reader, mobile, and visual contrast checks; no conformance claim |
+| Accessibility | Dark theme, native reduced-motion support, focus and help/error affordances | Keyboard, zoom, screen reader, mobile, and visual contrast checks; no conformance claim |
 | Lantern Bay | Synthetic pack and ignored private copy command | Facilitator read-through and playtest; no saved playtest results |
 | Reuse | Notices, reuse policy, and asset provenance register | Owner license decision and confirmation of missing rights before redistribution |
 
 ## Local checks
 
-On November 23, 2026, after streamlining the homepage funnel (8 sections),
+On December 10, 2026, after streamlining the homepage funnel (8 sections),
 main navigation (4 items), consultation form UX, and subpage copy—alongside
-enforcing `INTAKE_BACKEND=disabled` on `remote` (R03) and making
-`INTAKE_CONTACT_EMAIL` optional for Cloudflare intake—the complete verification
-suite (`npm run test:all`, including `check`, `test:intake` with 68 passing
-tests, and `test:hosting`) passed cleanly against the local working tree with
-Hugo Extended 0.168.0, Dart Sass 1.106.1, and Node 22.22.3.
+locking the site to the dark theme, removing visible demo flags, adding the
+GitHub Pages artifact-indexing wait, enforcing `INTAKE_BACKEND=disabled` on
+`remote` (R03), and making `INTAKE_CONTACT_EMAIL` optional for Cloudflare
+intake—the complete verification suite (`npm run test:all`, including `check`,
+`test:intake` with 67 passing tests, and `test:hosting`) passed cleanly
+against the local working tree with Hugo 0.171.2, Dart Sass 1.108.2, and
+Node 22.22.3.
 Output checks confirmed both profiles had disabled intake, noindex, and no sitemap;
 the internal guide appeared only in the exemplar. The Storyscape homepage used the
 current artwork and the remote homepage showed the Wayfarer Table identity. This
@@ -67,10 +69,10 @@ tested.
 
 ## Owner facts and external acceptance
 
-The [November 21 handoff plan](site-operations.md#november-21-handoff-plan)
+The [December 3 cutover plan](site-operations.md#december-3-cutover-plan)
 targets Cloudflare Pages in TJ's account, with TJ owning the domain, billing,
-and proposed Zoho mailbox. Confirm the domain/address and whether the initial
-release takes inquiries through email only or also through the form.
+and Zoho mailbox. The release takes inquiries through the form with no
+public email address; the static ZIP remains the fallback.
 
 If Cloudflare intake is wanted, confirm the actual domain and contact address,
 isolated production and preview databases, real Turnstile keys, verified
