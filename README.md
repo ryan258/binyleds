@@ -54,7 +54,7 @@ Netlify production command selects Netlify Forms and requires a real
 GitHub Pages is configured as a static staging mirror with intake disabled.
 These are repository settings; the active host and intake status are unverified.
 See [site operations](docs/site-operations.md) for configuration and recovery.
-The [November 21 handoff plan](docs/site-operations.md#november-21-handoff-plan)
+The [December 3 cutover plan](docs/site-operations.md#december-3-cutover-plan)
 records the tentative Cloudflare move and client-owned domain, billing, and
 Zoho mailbox.
 

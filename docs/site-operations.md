@@ -21,84 +21,132 @@ otherwise:
   Leave `INTAKE_CONTACT_EMAIL` unset to keep the address off the public site;
   error messages then ask the visitor to retry instead of pointing to an email.
 
-## November 21 handoff plan
+## December 3 cutover plan
 
-**Target: Saturday, November 21, 2026.** TJ bought `thestoryscape.com` through
-Squarespace. Move DNS to TJ's Cloudflare account for the Pages site and the
-proposed `tj@thestoryscape.com` Zoho mailbox. Transfer the registration only
-after the site and mailbox work. Confirm the address and launch scope with TJ.
-Current DNS, mailbox, and deployment status still need verification.
+**Target: Thursday, December 3, 2026, full cutover.** The November 21 handoff
+did not happen. TJ manages `thestoryscape.com` in **Squarespace** and does
+not use Wix. A registry check on December 2 still listed Wix.com Ltd. as the
+registrar, `ns0`/`ns1.wixdns.net` as nameservers, **DNSSEC on**, no MX
+records, and a Wix 404 at the apex, so confirm where the domain's controls
+actually live before Thursday (first Wednesday step). The site launches like
+ryanleej.com: Cloudflare Pages, the Turnstile form with no public email,
+www redirected to the apex, and Zoho mail forwarding to Gmail. B2 images,
+registrar transfer, and Web Analytics follow after launch.
 
 | TJ owns | Ryan helps with |
 | --- | --- |
-| Registrar login, domain registration and renewals, and approval of nameserver changes | Inventory current records and prepare the website DNS changes |
-| Cloudflare account, DNS zone, Pages project, any R2 bucket, and billing | Build and upload the standalone client site using his own invited login |
-| Zoho Mail organization, mailbox, subscription, and recovery | Supply the setup steps and verify the website uses the approved address |
-| Public site content, inquiry access and retention, and ongoing mailbox checks | Prepare the handoff and show TJ how to recover a saved inquiry if the form launches |
+| Squarespace login, domain registration and renewals, DNSSEC and nameserver changes | Inventory current records and prepare the Cloudflare zone |
+| Cloudflare account, DNS zone, Pages project, D1, Turnstile, and billing | Build, deploy, and configure the site using his own invited login |
+| Zoho Mail organization, mailbox, subscription, and recovery | Supply the setup steps and test mail and form notifications |
+| Public site content, inquiry access and retention, and ongoing mailbox checks | Show TJ the inbox and how to recover a saved inquiry |
 
-### Prepare before November 21
+### Gate: DNSSEC must clear first
 
-- [ ] **Confirm access.** TJ uses an existing email for signup and recovery,
-  keeps MFA recovery codes, and invites Ryan under his own Cloudflare login.
-  TJ handles registrar and billing actions and confirms the Zoho plan.
+Switching nameservers while the old DS record is still cached breaks the site
+for validating resolvers. The `.com` DS TTL is 86400 seconds, so the earliest
+safe switch is **24 hours after the DS record disappears**. Check it with:
+
+```sh
+dig +short DS thestoryscape.com @a.gtld-servers.net
+```
+
+Empty output means the registry has removed it; start the 24-hour clock then.
+On December 2 the record (key tag 29620) was still present. If the gate is not
+met on Thursday, hold the switch; everything else below can still be done.
+
+### Wednesday, December 2
+
+- [ ] **Confirm the registration, then turn off DNSSEC.** In **Squarespace →
+  Domains**, check that `thestoryscape.com` is listed as a domain registered
+  there, not only connected. If so, TJ turns off DNSSEC there. If Squarespace
+  shows it only as connected or not at all, the registry's Wix record is the
+  real one and its DNSSEC and nameserver controls sit in that Wix account;
+  recover that login before going further. The 60-day lock from the
+  September 14 registration ended November 13, so a transfer is also possible.
+- [ ] **Confirm access.** TJ keeps MFA recovery codes and invites Ryan under
+  his own Cloudflare login, and buys a Zoho plan with forwarding, such as Mail
+  Lite: Zoho's help says new Free-plan accounts don't include it.
   [Cloudflare member roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/)
   · [Zoho plans](https://www.zoho.com/mail/help/adminconsole/subscription.html)
-- [ ] **Prepare DNS and Pages.** Add the domain and create a Pages **Direct
-  Upload** project in TJ's Cloudflare account. Compare imported DNS with Squarespace's records,
-  especially any existing website or email records. Save the original records
-  and, if a site is live, its known-good deployment for rollback. If DNSSEC is
-  active, disable it at Squarespace ahead of the switch and allow the old DS
-  record to clear.
-  [Cloudflare DNS setup](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
-- [ ] **Rehearse the launch.** Review the [standalone client export](#build-the-standalone-upload)
-  and test it in a Pages preview when authorized. TJ receives the built site
-  and its third-party notices. Ryan keeps the Hugo workshop and Git repository
-  and can generate a new export for future updates.
-
-### Cutover checklist
-
-- [ ] **Switch nameservers.** TJ opens **Squarespace → Domains →
-  thestoryscape.com → DNS → Domain Nameservers → Use Custom Nameservers** and
-  enters the two assigned Cloudflare nameservers. Wait for the Cloudflare zone
-  to show **Active**. Squarespace allows up to 48 hours for the change.
-  [Squarespace nameserver steps](https://support.squarespace.com/hc/en-us/articles/4404183898125-Review-change-or-reset-your-domain-s-nameservers)
-- [ ] **Connect Zoho.** In Zoho Admin Console, add the domain, verify it using
-  the TXT record in Cloudflare DNS, and create `tj@thestoryscape.com`. Use
-  Zoho's exact MX, SPF, and DKIM values. Reconcile existing SPF and DMARC
-  records and recreate any existing mailboxes or aliases before switching MX.
-  Keep Cloudflare inbound Email Routing off on the main domain. Send a message
-  from an outside account and reply from Zoho. To forward the mailbox to
-  Gmail, TJ needs a paid Zoho plan such as Mail Lite: Zoho's help says new
-  Free-plan accounts don't include forwarding. Set the forward in Zoho's
-  **Settings → Email Forwarding**, confirm it from Gmail, and send another test.
-  [Zoho email forwarding](https://www.zoho.com/mail/help/email-forwarding.html)
+- [ ] **Set up Zoho now.** Add the domain in Zoho Admin Console, verify it
+  with the TXT record, and create `tj@thestoryscape.com`. Add Zoho's exact MX,
+  SPF, DKIM, and a DMARC record wherever the live DNS is edited today. If TJ
+  can't edit it, add them in the Cloudflare zone instead and mail starts at
+  the cutover. Send from an outside
+  account and reply from Zoho. Set **Settings → Email Forwarding** to TJ's
+  Gmail, confirm it from Gmail, and send another test. Mail then works before
+  the cutover and these records move with the zone.
   [Zoho domain setup](https://www.zoho.com/mail/how-to/setup-my-domain-with-zoho-mail.html)
-  · [Cloudflare email DNS](https://developers.cloudflare.com/email-service/configuration/domains/)
-- [ ] **Connect Pages.** Upload the [production ZIP](#build-the-standalone-upload)
-  in TJ's Pages project once the contact address is verified. Open **Custom
-  domains** and add
-  `thestoryscape.com`. Verify HTTPS, canonical URLs, redirects, and the public
-  email link.
-  [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+  · [Zoho email forwarding](https://www.zoho.com/mail/help/email-forwarding.html)
+- [ ] **Prepare the Cloudflare zone.** Add the domain in TJ's account (full
+  setup). Compare the imported records line by line with the current DNS,
+  especially the Zoho records, and save a copy of the current records for
+  rollback. Keep
+  Cloudflare inbound Email Routing off.
+  [Cloudflare DNS setup](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
+- [ ] **Provision the form.** Create production and preview D1 databases,
+  apply the migrations, and set each environment marker
+  ([commands](#runtime-configuration-and-local-preview)). Create Turnstile
+  widgets: production for `thestoryscape.com`, preview for the project's
+  `pages.dev` hostname. Set the Pages Production and Preview bindings from the
+  [binding table](#runtime-configuration-and-local-preview), with
+  `NOTIFICATION_TO` set to `tj@thestoryscape.com` and a test recipient for
+  preview.
+- [ ] **Rehearse on preview.** Create a Pages Direct Upload project in TJ's
+  account. Build with `INTAKE_ENV=preview`, the preview origin as
+  `CF_PAGES_URL`, the preview site key, and `INTAKE_CONTACT_EMAIL` unset
+  ([build modes](#build-modes)), then deploy to a preview branch from the
+  repository root so Wrangler includes `functions/`:
 
-### After the site and Zoho mail work
+  ```sh
+  wrangler pages deploy public --project-name PROJECT --branch preview
+  ```
+
+  Submit a test inquiry. Verify Turnstile, the receipt, the D1 row, and
+  `npm run inbox`. Notifications from the real domain wait for Thursday.
+
+### Thursday, December 3
+
+- [ ] **Switch nameservers** once the gate is met. TJ opens **Squarespace → Domains →
+  thestoryscape.com → DNS → Domain Nameservers → Use Custom Nameservers** and
+  enters the two assigned Cloudflare nameservers.
+  [Squarespace nameserver steps](https://support.squarespace.com/hc/en-us/articles/4404183898125-Review-change-or-reset-your-domain-s-nameservers) Wait for the zone to show **Active**.
+- [ ] **Turn on notifications.** Onboard the domain in Cloudflare Email
+  Service, add its records, and keep one SPF record per name that includes
+  both Zoho and any Email Service requirement. Set `NOTIFICATION_FROM` to the
+  verified sender and redeploy.
+  [Cloudflare email DNS](https://developers.cloudflare.com/email-service/configuration/domains/)
+- [ ] **Deploy production.** Build with `INTAKE_ENV=production`,
+  `PRODUCTION_URL=https://thestoryscape.com/`, the production site key, and
+  `INTAKE_CONTACT_EMAIL` unset. Deploy to the production branch and keep the
+  previous deployment ID for rollback.
+- [ ] **Connect domains.** Add `thestoryscape.com` and `www.thestoryscape.com`
+  as Pages custom domains. Add a Redirect Rule sending `www` to the apex with
+  a 301, as on ryanleej.com.
+  [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+- [ ] **Accept the launch.** Submit one live inquiry: check the D1 row, the
+  notification in Zoho and Gmail with Reply-To set to the sender, and
+  authentication headers. Check HTTPS, the www redirect, canonical URLs,
+  `robots.txt`, the sitemap, CSP, and that preview stays noindexed. Follow the
+  [rollback checklist](#cutover-and-rollback-checklist) if needed.
+
+### After launch
 
 - [ ] **Add the Backblaze B2 image host.** The bundled images launch with
-  Pages. For the image library, TJ creates a public B2 bucket under their
-  billing and serves it as `images.thestoryscape.com` through a proxied
-  Cloudflare DNS record, following Backblaze's Cloudflare setup guide. Egress
-  from B2 to Cloudflare is free under the Bandwidth Alliance. Upload one public
-  image and verify its HTTPS URL. Moving site references to that host is a
-  separate code change: the templates use bundled paths, and the CSP `img-src`
-  must add the image host.
+  Pages. TJ creates a public B2 bucket under their billing and serves it as
+  `images.thestoryscape.com` through a proxied Cloudflare DNS record. Egress
+  from B2 to Cloudflare is free under the Bandwidth Alliance. Moving site
+  references is a separate code change: the templates use bundled paths, and
+  the CSP `img-src` must add the image host. ryanleej.com's `cdn_url` param is
+  the pattern to copy.
   [Backblaze and Cloudflare](https://www.backblaze.com/blog/backblaze-and-cloudflare-partner-to-provide-free-data-transfer/)
-- [ ] **Transfer registration to Cloudflare Registrar.** Once the site and
-  mail pass their checks and the Cloudflare zone is active, TJ checks domain
-  eligibility. A recent registration or transfer can impose a 60-day lock.
-  When eligible, TJ unlocks the domain in Squarespace, requests the transfer
-  code, and enters it privately in their own Cloudflare account. TJ approves
-  the transfer charge, checks renewal and payment settings after completion,
-  and rechecks HTTPS and mail.
+- [ ] **Turn on Cloudflare Web Analytics** if wanted. Its beacon needs
+  `static.cloudflareinsights.com` in `script-src` and
+  `cloudflareinsights.com` in `connect-src`.
+- [ ] **Transfer registration to Cloudflare Registrar.** Once the site and mail
+  pass their checks, TJ unlocks the domain in Squarespace, requests the transfer code,
+  and enters it privately in their own Cloudflare account. TJ approves the
+  charge, checks renewal settings, and rechecks HTTPS and mail.
   [Squarespace transfer steps](https://support.squarespace.com/hc/en-us/articles/205812338-Transfer-a-domain-away-from-Squarespace)
   · [Cloudflare transfer requirements](https://developers.cloudflare.com/registrar/get-started/transfer-domain-to-cloudflare/)
 - [ ] **Close the handoff.** TJ confirms access to the site, mailbox, and
@@ -126,10 +174,10 @@ ZIP directly into TJ's Pages **Direct Upload** project. Check the rights for
 any included artwork before external use. [Reuse policy](../REUSE.md) ·
 [Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 
-The static build displays an email contact and leaves the form disabled.
-If TJ wants online form submissions later, prepare a separate Functions package
-with its own bindings and verification. A Direct Upload project can use
-Wrangler for that package. Git integration would require a new Pages project.
+This static ZIP displays an email contact and leaves the form disabled. It is
+the fallback if the form cannot launch; the
+[December 3 plan](#december-3-cutover-plan) deploys the Cloudflare form build
+with Wrangler instead. Git integration would require a new Pages project.
 
 ## Daily use and recovery
 
@@ -205,9 +253,10 @@ duplicate after the lease expires. Match duplicates by inquiry ID.
 
 ## Site decisions still needed before launch
 
-- Confirm `thestoryscape.com` and, if there is an active site, its registrar/DNS
-  account, host, and known-good deployment ID. `hugo.yaml` still uses a
-  placeholder base URL for the exemplar.
+- `thestoryscape.com` is managed in TJ's Squarespace account; the registry
+  listed Wix.com Ltd. with no live site on 2026-12-02. `hugo.yaml` still uses
+  a placeholder base URL for the exemplar; the Cloudflare build sets the real
+  origin.
 - Public contact address, verified notification sender, verified operator
   recipient, and a distinct verified preview recipient.
 - Real Turnstile widgets for production and deployed preview hostnames.
