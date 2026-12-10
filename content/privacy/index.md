@@ -35,18 +35,11 @@ marketing list. Any future newsletter would require a separate opt-in.
 
 ## Access, correction, or deletion
 
-Use the contact option on the consultation page to ask for a correction, a copy
-of your details, or deletion. You can also reply to an existing conversation.
+{{< privacy-contact >}}
 
-## Retention and browser drafts
+## Retention
 
 {{< retention-note >}}
-
-The Cloudflare form remembers a random request reference and a fingerprint of
-an attempted submission in session storage. It does not automatically save the
-words you entered. You may download a private draft yourself; that file includes
-your entries and stays under your control. Keep it somewhere private and delete
-it when you no longer need it.
 
 ## Changes to this note
 

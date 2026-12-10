@@ -4,3 +4,6 @@
 {{ with site.Params.intakeRetentionNotice }}<p>{{ . }}</p>{{ else }}
 <p>No automatic deletion schedule is configured for this inquiry system. Records remain until the owner removes them. Use the contact option to ask about deletion before sharing details you would prefer not to retain.</p>
 {{ end }}{{ end }}
+{{ if eq site.Params.intakeBackend "cloudflare" }}
+<p>The form remembers a random request reference and a fingerprint of an attempted submission in session storage. It does not automatically save the words you entered. You may download a private draft yourself; that file includes your entries and stays under your control. Keep it somewhere private and delete it when you no longer need it.</p>
+{{ end }}

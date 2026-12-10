@@ -65,6 +65,12 @@ test('receipt follows durable storage; notifications omit private notes and set 
   assert(!fixture.sends[0].text.includes('Private accommodation note'));
   assert(!fixture.sends[0].text.includes('A warm gathering'));
 });
+test('a first inquiry needs only contact, area, and headcount', async () => {
+  const response = await onRequest(context(request(fields({ 'experience-level': undefined, vision: undefined }))));
+  assert.equal(response.status, 200);
+  assert.equal(row().experience_level, 'Not sure yet');
+  assert.equal(row().vision, '');
+});
 test('concurrent and delayed retries return the same receipt without another accepted send', async () => {
   const data = fields();
   const responses = await Promise.all([onRequest(context(request(data))), onRequest(context(request(data)))]);

@@ -85,8 +85,8 @@
         </div>
 
         <div class="field field--full">
-          <label for="experience-level">Tabletop experience <span aria-hidden="true">*</span></label>
-          <select id="experience-level" name="experience-level" required>
+          <label for="experience-level">Tabletop experience <span class="field-optional">Optional</span></label>
+          <select id="experience-level" name="experience-level">
             <option value="">Choose the closest fit</option>
             {{ range hugo.Data.intake.experience }}<option>{{ . }}</option>{{ end }}
           </select>
@@ -106,9 +106,9 @@
         </div>
 
         <div class="field field--full">
-          <label for="vision">What would make the evening feel distinctly yours? <span aria-hidden="true">*</span></label>
-          <textarea id="vision" aria-describedby="vision-help" name="vision" rows="3" maxlength="{{ index hugo.Data.intake.limits "vision" }}" required></textarea>
-          <p id="vision-help" class="field-help">Interests, tone, favorite stories, group dynamics, or the feeling you want guests to carry home.</p>
+          <label for="vision">Anything you already have in mind? <span class="field-optional">Optional</span></label>
+          <textarea id="vision" aria-describedby="vision-help" name="vision" rows="3" maxlength="{{ index hugo.Data.intake.limits "vision" }}"></textarea>
+          <p id="vision-help" class="field-help">An adventure that caught your eye, a theme, or nothing yet. We can shape the rest together.</p>
         </div>
 
         <div class="field field--full">
@@ -135,7 +135,7 @@
       </div>
       <noscript><p>Verification requires JavaScript.{{ if site.Params.intakeContactEmail }} Use the contact option below.{{ else }} Please enable it to send this form.{{ end }}</p></noscript>
       {{ end }}
-      <button class="button button--primary form-submit" type="submit" {{ if or $mirror $cloudflare }}disabled{{ end }}>Request a private consultation</button>
+      <button class="button button--primary form-submit" type="submit" {{ if or $mirror $cloudflare }}disabled{{ end }}>Ask about an evening</button>
       {{ if $cloudflare }}
       <button type="button" class="button" data-new-request hidden>Start a separate request</button>
       {{ end }}
@@ -145,6 +145,16 @@
       {{ if site.Params.intakeContactEmail }}{{ else if $cloudflare }}<p>Having trouble sending? Your entries stay on this page. Wait a few minutes and send again.</p>{{ end }}
       <p class="form-note">This request begins a conversation. It does not reserve a date or create a payment obligation.</p>
       </form>
+      <script>
+        // ponytail: carries an adventure chosen on another page into the notes and email subject.
+        (() => {
+          const pick = new URLSearchParams(location.search).get('adventure');
+          if (!pick) return;
+          const notes = document.getElementById('vision');
+          if (notes && !notes.value) notes.value = `I'm interested in ${pick.slice(0, 200)}.`;
+          for (const link of document.querySelectorAll('.consultation-form a[href^=mailto]')) link.href += `?subject=${encodeURIComponent(`Storyscape: ${pick.slice(0, 200)}`)}`;
+        })();
+      </script>
       {{ if $cloudflare }}
       {{ $script := resources.Get "js/intake.js" | js.Build (dict "targetPath" "assets/js/intake.js" "minify" true) | fingerprint }}
       <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" crossorigin="anonymous" defer></script>

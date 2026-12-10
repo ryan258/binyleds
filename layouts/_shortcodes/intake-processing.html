@@ -5,5 +5,3 @@
 {{ else }}
 <p>Online form submission is currently disabled; no inquiries are collected or sent from this page.</p>
 {{ end }}
-{{ with site.Params.intakeContactEmail }}<p>Contact <a href="mailto:{{ . }}">{{ . }}</a> about access, correction, deletion, or keeping a detail out of the form.</p>{{ end }}
-{{ if site.Params.intakeContactEmail }}{{ else if eq site.Params.intakeBackend "cloudflare" }}<p>To ask about access, correction, or deletion, send a request through the consultation form and say so in your message.</p>{{ end }}

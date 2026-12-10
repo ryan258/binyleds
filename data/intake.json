@@ -20,8 +20,7 @@
   "required": [
     "name",
     "email",
-    "city",
-    "vision"
+    "city"
   ],
   "guestMinimum": 1,
   "datePolicy": "any-real-calendar-date",

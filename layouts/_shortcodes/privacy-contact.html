@@ -1,0 +1,8 @@
+{{ $email := site.Params.intakeContactEmail -}}
+{{ if $email -}}
+<p>Email <a href="mailto:{{ $email }}">{{ $email }}</a> to ask for a copy of your details, a correction, or deletion, or to keep a detail out of your inquiry. You can also reply to an existing conversation.</p>
+{{- else if eq site.Params.intakeBackend "cloudflare" -}}
+<p>Send a request through the consultation form and say what you need: a copy of your details, a correction, or deletion. You can also reply to an existing conversation.</p>
+{{- else -}}
+<p>This copy of the site does not collect inquiries, so it holds no details about you. If you have corresponded about an evening, reply to that conversation to ask for a copy, a correction, or deletion.</p>
+{{- end }}
