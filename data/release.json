@@ -33,7 +33,8 @@
     "images/storyscape/wordmark-dark.svg",
     "images/storyscape/wordmark-light.svg",
     "images/storyscape/world-in-the-details-1200.webp",
-    "images/storyscape/world-in-the-details-720.webp"
+    "images/storyscape/world-in-the-details-720.webp",
+    "images/storyscape/tavern-1600.webp"
   ],
   "requiredRoutes": [
     "index.html",

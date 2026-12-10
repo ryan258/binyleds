@@ -99,6 +99,7 @@ minimum sizes, pairing, and implementation.
 | [Glyph masters, sprite, and specimen](assets/glyphs/) | Original vector set from November 2026. Owner review before external use. |
 | [The Prepared Table](assets/imagery/prepared-table.webp) | Built-in ImageGen, November 12, 2026, 1536 × 1024 WebP. Illustrative concept. |
 | [World in the Details](assets/imagery/world-in-the-details.webp) | Built-in ImageGen, November 12, 2026, 1536 × 1024 WebP. Illustrative concept. |
+| [Storyscape tavern](../static/images/storyscape/tavern-1600.webp) | Supplied by owner, December 10, 2026; web export 1600 × 900 WebP from a 2000 × 1125 original. Illustrated tavern twin of `home-hero.webp` for the homepage scroll crossfade. Illustrative concept. |
 | [Brand standards](brand-standards.pdf), [mood boards](mood-boards/), [collateral](collateral/) | Derived from the above art and the live brand palette and type. Editable [copy](collateral/copy.json) and [export source](render.py). Owner previews. |
 
 These entries record provenance. The [reuse policy](../REUSE.md) governs

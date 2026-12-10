@@ -1,13 +1,44 @@
 {{- $data := .data -}}
+{{- /* octane: stylized, not survey-accurate. Pin spots follow the towns' rough
+       north-to-south order; ponytail: a fifth town needs a fifth spot here. */ -}}
+{{- $spots := slice (slice 28 16) (slice 66 22) (slice 46 52) (slice 52 82) -}}
 <section class="location-band" aria-labelledby="{{ .id }}-title">
   <div class="shell location-band__inner">
     <div>
       <p class="eyebrow">{{ $data.eyebrow }}</p>
       <h2 id="{{ .id }}-title">{{ $data.title }}</h2>
-    </div>
-    <div>
       <p>{{ $data.text }}</p>
       <a class="text-link" href="{{ $data.link.url | relURL }}">{{ $data.link.label }} <span aria-hidden="true">&rarr;</span></a>
     </div>
+    {{ with $data.towns }}
+    <div class="octane-map">
+      <svg viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+        <g class="octane-map__contours">
+          <path d="M40 210C30 140 110 110 160 140S250 160 240 230 150 310 100 290 46 250 40 210Z"/>
+          <path d="M70 212C66 168 118 150 152 170S214 186 206 228 148 274 116 262 74 244 70 212Z"/>
+          <path d="M104 214C102 192 128 184 148 194S174 210 168 228 138 246 122 240 106 230 104 214Z"/>
+          <path d="M230 330C220 280 290 250 340 280S390 350 350 390 280 420 250 390 234 360 230 330Z"/>
+          <path d="M262 332C258 302 300 286 328 304S352 350 330 368 286 380 272 362 264 348 262 332Z"/>
+          <path d="M250 40C290 20 360 40 370 90S340 160 300 150 240 120 236 90 230 52 250 40Z"/>
+          <path d="M10 420C40 380 120 380 150 420S170 490 110 495 20 480 10 420Z"/>
+          <path d="M44 426C64 404 112 404 128 428S134 472 100 474 40 456 44 426Z"/>
+        </g>
+        <path class="octane-map__route" pathLength="1" d="M112 80C170 40 240 60 264 110S200 210 184 260 240 360 208 410"/>
+        <g class="octane-map__compass" transform="translate(360 40)">
+          <circle r="24"/><path d="M0-30 6 0 0 30-6 0Z"/><text y="-36">N</text>
+        </g>
+      </svg>
+      <ol class="octane-map__towns">
+        {{ range $i, $town := . }}{{ with index $spots $i }}
+        <li style="--x: {{ index . 0 }}%; --y: {{ index . 1 }}%; --i: {{ $i }}">{{ $town }}</li>
+        {{ end }}{{ end }}
+      </ol>
+      <svg class="octane-badge" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <defs><path id="{{ $.id }}-badge-ring" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+        <text><textPath href="#{{ $.id }}-badge-ring">Made in Bentonville ✦ Played across Northwest Arkansas ✦</textPath></text>
+        <text class="octane-badge__core" x="100" y="112">NWA</text>
+      </svg>
+    </div>
+    {{ end }}
   </div>
 </section>

@@ -20,6 +20,13 @@
       <span class="orbit orbit--two"></span>
       <span class="orbit__center">{{ site.Params.monogram }}</span>
     </div>
+    {{ else }}
+    {{- /* octane: text-only heroes get a giant outlined d20 that turns with the page. */ -}}
+    <svg class="octane-hero-die" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/>
+      <polygon points="50,24 77,70 23,70"/>
+      <path d="M50 4 50 24M90 27 50 24M10 27 50 24M90 27 77 70M10 27 23 70M90 73 77 70M10 73 23 70M50 96 77 70M50 96 23 70"/>
+    </svg>
     {{ end }}
   </div>
 </header>

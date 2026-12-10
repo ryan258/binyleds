@@ -1,11 +1,16 @@
 {{- $data := .data -}}
-<section class="proof-strip" aria-label="Experience principles">
+{{- $suits := slice "✦" "◆" "❖" -}}
+<section class="proof-strip octane-play" aria-label="Experience principles">
+  <p class="octane-play__letters" aria-hidden="true"><span>P</span><span>L</span><span>A</span><span>Y</span></p>
   <div class="shell proof-grid">
-    {{ range $data }}
-    <article>
-      <h2>{{ .label }}</h2>
-      <p>{{ .detail }}</p>
+    {{ range $i, $item := $data }}
+    <article class="octane-card{{ if modBool $i 2 }} octane-card--gold{{ else }} octane-card--verdigris{{ end }}" data-octane-drag data-cursor="Drag" style="--i: {{ $i }}">
+      <span class="octane-card__suit" aria-hidden="true">{{ index $suits (mod $i (len $suits)) }}</span>
+      <h2>{{ $item.label }}</h2>
+      <p>{{ $item.detail }}</p>
+      <span class="octane-card__suit octane-card__suit--foot" aria-hidden="true">{{ index $suits (mod $i (len $suits)) }}</span>
     </article>
     {{ end }}
   </div>
+  <p class="octane-play__hint" aria-hidden="true">Go on. Rearrange the table.</p>
 </section>

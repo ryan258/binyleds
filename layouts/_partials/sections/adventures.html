@@ -1,9 +1,9 @@
-<section class="section-pad adventure-section" aria-labelledby="{{ .id }}-title">
+<section class="section-pad adventure-section octane-light" aria-labelledby="{{ .id }}-title">
   <div class="shell">
     {{ partial "sections/heading.html" . }}
     <div class="module-card-grid">
       {{ range .data.items }}
-      <article class="adventure-card">
+      <article class="adventure-card" data-octane-tilt data-cursor="Choose">
         <div class="adventure-card__masthead"><span class="adventure-number" aria-hidden="true">{{ .number }}</span><p class="eyebrow">{{ .tone }}</p></div>
         <h3>{{ .title }}</h3>
         <p>{{ .premise }}</p>
@@ -15,4 +15,8 @@
     </div>
     {{ with .data.link }}<a class="text-link module-after-link" href="{{ .url | relURL }}">{{ partial "consultation-link-label.html" . }} <span aria-hidden="true">&rarr;</span></a>{{ end }}
   </div>
+  {{- /* octane: tone marquee, doubled so the loop is seamless. */ -}}
+  <div class="octane-marquee" aria-hidden="true"><div>
+    {{- range seq 2 }}{{ range $.data.items }}{{ range split .tone " · " }}<span>{{ . }}</span><b>✦</b>{{ end }}{{ end }}{{ end -}}
+  </div></div>
 </section>

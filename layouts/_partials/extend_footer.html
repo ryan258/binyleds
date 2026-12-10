@@ -8,3 +8,10 @@
   <script src="{{ $script.RelPermalink }}" defer></script>
 {{- end }}
 
+{{- $octane := resources.Get "js/octane.js" | js.Build (dict "targetPath" "assets/js/octane.js" "minify" $minify) -}}
+{{- if $built -}}
+  {{- $octane = $octane | fingerprint -}}
+  <script src="{{ $octane.RelPermalink }}" integrity="{{ $octane.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- else -}}
+  <script src="{{ $octane.RelPermalink }}" defer></script>
+{{- end }}

@@ -8,6 +8,16 @@
   {{- $primary = $data.secondary_cta -}}
 {{- end -}}
 <section class="home-hero{{ if $artwork }} home-hero--artwork{{ end }}" aria-labelledby="{{ .id }}-title"{{ if $artwork }} style="--hero-photo: url('{{ "images/home-hero.webp" | relURL }}')"{{ end }}>
+  {{- if not .showcase }}
+  {{- /* octane: decorative wordmark; each letter gets its own scatter vector for the scroll exit. */ -}}
+  {{- $scatter := slice (slice -40 -18) (slice 25 30) (slice -12 -40) (slice 34 12) (slice -28 22) (slice 18 -34) (slice -36 8) (slice 10 38) (slice -20 -26) (slice 40 -14) -}}
+  <p class="octane-wordmark" aria-hidden="true">
+    {{- range $i, $ch := split "STORYSCAPE" "" -}}
+    {{- $v := index $scatter (mod $i (len $scatter)) -}}
+    <span style="--i: {{ $i }}; --dy: {{ index $v 0 }}; --r: {{ index $v 1 }}">{{ $ch }}</span>
+    {{- end -}}
+  </p>
+  {{- end }}
   <div class="shell home-hero__grid">
     <div class="home-hero__copy">
       <p class="eyebrow">{{ $data.eyebrow }}</p>
@@ -42,3 +52,18 @@
     {{ end }}
   </div>
 </section>
+{{- if not .showcase }}
+{{- with $data.interlude }}
+{{- /* octane: scroll-scrubbed word reveal; --p staggers each word along the stage's timeline. */ -}}
+{{- $words := split . " " -}}
+<section class="octane-interlude" aria-label="Interlude">
+  <div class="octane-interlude__stage">
+    <div class="octane-interlude__card">
+      <span class="octane-interlude__corner" aria-hidden="true"></span>
+      <p>{{ range $i, $w := $words }}<span style="--p: {{ div (mul $i 60) (len $words) }}">{{ $w }}</span> {{ end }}</p>
+      <span class="octane-scroll-cue" aria-hidden="true">Keep rolling ↓</span>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{- end }}

@@ -1,0 +1,11 @@
+{{- /* octane: the corner d20 and its prompt card, on every page. */ -}}
+<button class="octane-d20" type="button" data-octane-roll data-cursor="Roll">
+  <span class="sr-only">Roll the twenty-sided die for a story prompt</span>
+  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/>
+    <polygon points="50,24 77,70 23,70"/>
+    <path d="M50 4 50 24M90 27 50 24M10 27 50 24M90 27 77 70M10 27 23 70M90 73 77 70M10 73 23 70M50 96 77 70M50 96 23 70"/>
+    <text x="50" y="61" data-octane-face>20</text>
+  </svg>
+</button>
+<div class="octane-roll" role="status" data-octane-roll-result data-href="{{ site.Params.consultationPath | relURL }}"></div>
