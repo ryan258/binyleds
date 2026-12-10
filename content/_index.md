@@ -15,6 +15,8 @@ sections:
     id: process
   - module: faq
     id: faq
+  - module: location
+    id: location
   - module: closing
     id: closing
 ---

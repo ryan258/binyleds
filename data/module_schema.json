@@ -49,6 +49,9 @@
       },
       "note": {
         "type": "string"
+      },
+      "interlude": {
+        "type": "string"
       }
     }
   },
@@ -507,7 +510,14 @@
         }
       }
     },
-    "optional": {}
+    "optional": {
+      "towns": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
   },
   "closing": {
     "type": "object",

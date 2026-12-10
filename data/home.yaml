@@ -14,6 +14,11 @@ hero:
     url: "#adventures"
   note: I’ll reply with availability and a full quote before you decide.
   signature: I build the world. You shape the story.
+  interlude: >-
+    Somewhere between the first roll and the last laugh, your living room
+    stops being a living room. A lighthouse shines inland. A spring returns a
+    letter. A dragon wants to be heard. You bring the people. I bring the
+    world.
 
 proof:
   - label: You play, too
@@ -114,6 +119,7 @@ philosophy:
     url: about/
 
 location:
+  towns: [Bentonville, Rogers, Springdale, Fayetteville]
   eyebrow: Bentonville, Arkansas
   title: At home in Northwest Arkansas
   text: >-

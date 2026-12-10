@@ -11,7 +11,7 @@ showCta: true
 weight: 20
 ---
 
-## 1. Tell me about your gathering
+## Tell me about your gathering
 
 Start with three things: a possible date, your area, and a rough guest
 count. Then tell me what brings these people together, what they enjoy, and
@@ -27,7 +27,7 @@ lists what’s worth having ready.
 
 An inquiry is only a conversation. No reservation, no payment.
 
-## 2. Get a clear plan and quote
+## Get a clear plan and quote
 
 I reply with what fits your group, your room, and your schedule: timing,
 what’s included, and the full price. If the date or format won’t work, I’ll
@@ -51,7 +51,7 @@ what to confirm.
 Once you say yes, I write the story, an opening choice anyone can grasp in
 seconds, and any characters or materials we agreed on.
 
-## 3. Pull up a chair
+## Pull up a chair
 
 I set the opening scene, ask what your characters do, and explain rules only
 when they matter. You play alongside your guests. Questions and breaks are
