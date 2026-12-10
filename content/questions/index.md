@@ -1,9 +1,9 @@
 ---
 title: Questions about your private tabletop evening
-searchTitle: Questions about private tabletop evenings in Northwest Arkansas
+searchTitle: Questions about hiring a D&D game master in Northwest Arkansas
 eyebrow: Practical answers
 lede: What your guests need, what I bring, and how the date and price get settled.
-description: Answers about guests, experience, travel, pricing, and preparation for a private tabletop evening at home in Bentonville and Northwest Arkansas.
+description: Hiring a D&D game master in Northwest Arkansas? Answers about guests, beginners, one-shots, travel, pricing, and preparation for an evening at home.
 showCta: true
 weight: 50
 ---
@@ -13,9 +13,23 @@ No. I describe the opening scene, ask what they’d like to do, and explain
 rules as they come up. The first choice is always a simple one.
 {{< /faq >}}
 
-{{< faq question="Is this only for a particular game system?" >}}
-No. Bring a system you love or one you’d like to try. I’ll match the rules to
-how familiar your group is and the story you want.
+{{< faq question="Can I hire a Dungeon Master for a game at home?" >}}
+Yes, that’s what this is. I’m the game master (the Dungeon Master, in D&D
+terms) for one private evening. I write the adventure, bring what the table
+needs, and run the game at your home in Bentonville, Rogers, Springdale,
+Fayetteville, or nearby. You play alongside your guests.
+{{< /faq >}}
+
+{{< faq question="Is it D&D, or another game?" >}}
+Dungeons & Dragons works well, and so do other tabletop roleplaying games.
+Bring a system you love or one you’d like to try. I’ll match the rules to how
+familiar your group is and the story you want.
+{{< /faq >}}
+
+{{< faq question="Do you run one-shots for beginners?" >}}
+Yes. Every evening is a one-shot: a complete story with a real ending in about
+three hours. Beginners learn the rules as they play, and nobody has to come
+back next week to find out how it ends.
 {{< /faq >}}
 
 {{< faq question="How many guests can take part?" >}}
@@ -54,12 +68,20 @@ confirm the date, location, and any travel details with you directly.
 {{< faq question="We’re new to Northwest Arkansas. Is this a good way to meet people?" >}}
 Yes. Invite neighbors, coworkers, or the friends of friends you keep meaning to
 know better. The story gives everyone something to do together, so nobody has
-to carry the small talk.
+to carry the small talk. [More for new neighbors]({{< relref "gatherings" >}}#new-to-northwest-arkansas).
 {{< /faq >}}
 
-{{< faq question="Can the story reflect a birthday or other occasion?" >}}
+{{< faq question="Does this work for an adult birthday party?" >}}
 Yes. The occasion can color the tone, the themes, or a few small moments,
-without turning the gathering into a themed performance.
+without turning the gathering into a themed performance. It suits a birthday
+where the point is time together. See
+[birthdays and reunions]({{< relref "gatherings" >}}) for more.
+{{< /faq >}}
+
+{{< faq question="Is this like a murder mystery party?" >}}
+A little. A story can have clues, suspects, and a reveal, but nobody reads
+from a script. Your guests’ choices decide what happens and who turns out to
+be right.
 {{< /faq >}}
 
 {{< faq question="How are comfort boundaries and accessibility handled?" >}}

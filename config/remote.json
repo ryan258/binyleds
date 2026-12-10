@@ -4,6 +4,7 @@
   "contentDir": "examples/remote/content",
   "params": {
     "profile": "remote",
+    "trademarkNotice": "",
     "storyscapeArtwork": false,
     "includeInternalGuides": false,
     "moduleData": "remote",

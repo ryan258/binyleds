@@ -24,6 +24,9 @@ minify:
 
 menus:
   main:
+    - name: The experience
+      pageRef: /experience
+      weight: 5
     - name: Adventures
       pageRef: /adventures
       weight: 10
@@ -42,16 +45,18 @@ menus:
 params:
   author: Binyled’s Storyscape
   description: >-
-    Explore a private tabletop adventure in Bentonville and Northwest Arkansas.
-    I prepare and guide the evening so you can play alongside your guests.
+    A private D&D and tabletop game master for evenings at home in Bentonville
+    and Northwest Arkansas. I prepare and guide the story so you can play
+    alongside your guests.
   keywords:
-    - private tabletop experience
-    - game master Bentonville
-    - tabletop roleplaying Northwest Arkansas
-    - in-home game night
-    - tabletop game night Fayetteville
+    - D&D game master Bentonville
+    - hire a Dungeon Master Northwest Arkansas
+    - D&D one-shot for beginners
+    - private D&D game night at home
+    - adult birthday party idea Bentonville
+    - murder mystery party alternative NWA
+    - tabletop RPG game master Fayetteville
     - game master Rogers and Springdale
-    - private in-home tabletop adventure
   favicon: favicon.ico
   appleIcon: apple-touch-icon.png
   profile: exemplar
@@ -63,7 +68,7 @@ params:
   brandSecondary: Storyscape
   tagline: You host the people. I host the world.
   serviceName: The Private Storyscape
-  serviceType: Private in-home tabletop roleplaying experience
+  serviceType: Private in-home D&D and tabletop roleplaying game master
   serviceAreaHeading: In your home
   serviceAreaText: Bentonville, Rogers, Springdale, Fayetteville, and nearby Northwest Arkansas towns, with each date and location confirmed privately.
   areaServed: [Bentonville, Rogers, Springdale, Fayetteville, Northwest Arkansas]
@@ -72,6 +77,7 @@ params:
     - images/storyscape/social-link.png
   socialImageAlt: "Binyled’s Storyscape. You host the people. I host the world. Private in-home tabletop adventures in Bentonville and Northwest Arkansas, beside a hand-drawn map, a dark die, and a glass of water on a walnut table."
   consultationPath: consultation/
+  trademarkNotice: Dungeons & Dragons and D&D are trademarks of Wizards of the Coast. Binyled’s Storyscape is independent and not affiliated with Wizards of the Coast.
 
 # Hugo copies ignored files unless its static mount excludes them explicitly.
 module:

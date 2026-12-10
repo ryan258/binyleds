@@ -1,6 +1,6 @@
 ---
 title: How to plan a private tabletop adventure
-searchTitle: How to plan a private tabletop evening in Northwest Arkansas
+searchTitle: How to hire a game master for a D&D night in Northwest Arkansas
 eyebrow: How it works
 lede: Tell me who’s coming and when. Agree on a plan and price. Then pull up a chair and play while I run the story.
 description: Three steps to a private tabletop evening at home in Bentonville or Northwest Arkansas. Share the basics, agree on a quote, then play with your friends.

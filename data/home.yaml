@@ -1,5 +1,5 @@
 hero:
-  eyebrow: Private tabletop adventures · Northwest Arkansas
+  eyebrow: Private D&D and tabletop adventures · Northwest Arkansas
   line_one: You host the people.
   line_two: I host the world.
   lede: >-
@@ -125,7 +125,7 @@ location:
 
 closing:
   eyebrow: Ready when you are
-  title: Request a private consultation
+  title: Begin with the evening you want to create
   text: >-
     A possible date, your area in Northwest Arkansas, and a rough guest count
     are enough. You’ll get availability, a plan, and a full quote. Nothing is
@@ -245,14 +245,16 @@ faq:
   items:
     - question: Do we need to know how to play D&D?
       answer: No. I teach the rules as they come up. If your group already loves D&D or another game, tell me and I’ll plan around it.
+    - question: Can I hire a game master for a D&D night at home?
+      answer: Yes. That’s what this is. I write the adventure, bring what the table needs, and run the game at your home in Bentonville, Rogers, Springdale, Fayetteville, or nearby.
     - question: How many people, and for how long?
       answer: Three to six players, you included, for about three hours. That keeps every guest in the story and still reaches a real ending.
     - question: What does it cost?
       answer: It depends on group size, location, and what I prepare. You’ll see the full quote, and everything it covers, before you commit.
     - question: Can the story fit an occasion or theme?
-      answer: Yes. Tell me the occasion, the mood, and any ideas your group already has. The story makes room for them without turning into a theme party.
+      answer: Yes. Tell me the occasion, the mood, and any ideas your group already has. The story makes room for them without turning into a theme party. [Birthdays and reunions](gatherings/) has more.
     - question: We’re new to Northwest Arkansas. Is this a good way to meet people?
-      answer: Yes. Invite neighbors, coworkers, or the friends of friends you keep meaning to know better. The story gives everyone something to do together, so nobody has to carry the small talk.
+      answer: Yes. Invite neighbors, coworkers, or the friends of friends you keep meaning to know better. The story gives everyone something to do together, so nobody has to carry the small talk. [More for new neighbors](gatherings/#new-to-northwest-arkansas).
     - question: Does an inquiry reserve a date?
       answer: No. It starts a conversation. Your date is held once you’ve accepted the plan and quote.
   link: {label: Read all the practical answers, url: questions/}

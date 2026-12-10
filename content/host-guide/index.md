@@ -1,6 +1,6 @@
 ---
 title: A host’s checklist
-searchTitle: A host’s checklist for a tabletop game night at home in Northwest Arkansas
+searchTitle: How to host a D&D night at home in Northwest Arkansas
 eyebrow: Plan your gathering
 lede: Short lists to check on your phone. Don’t buy equipment or rearrange the house first. I’ll tell you what’s actually needed.
 description: What to have before you inquire, what to confirm before you say yes, and what to set up before guests arrive for a private Storyscape evening.
