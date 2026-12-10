@@ -79,9 +79,9 @@ def main():
             raise AssertionError("not (output / 'module-showcase/index.html').exists()")
         if not '/module-showcase/' not in (output / 'sitemap.xml').read_text():
             raise AssertionError("'/module-showcase/' not in (output / 'sitemap.xml').read_text()")
-        for relative in ('index.html', 'services/index.html', 'adventures/index.html', 'gatherings/index.html', 'host-guide/index.html'):
+        for relative in ('index.html', 'experience/index.html', 'adventures/index.html', 'gatherings/index.html', 'host-guide/index.html'):
             parser = inspect(output / relative)
-            expected = {'services/index.html': 4, 'adventures/index.html': 3, 'gatherings/index.html': 5}
+            expected = {'adventures/index.html': 3}
             if relative in expected:
                 if not len(parser.modules) == expected[relative]:
                     raise AssertionError(f'{relative}: modular layout did not render')

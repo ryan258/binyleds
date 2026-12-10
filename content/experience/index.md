@@ -1,12 +1,12 @@
 ---
 title: The Private Storyscape
-searchTitle: What a private tabletop evening looks like in Northwest Arkansas
+searchTitle: Private D&D game nights at home in Northwest Arkansas
 eyebrow: A private in-home tabletop adventure
 lede: One guided evening at your table, for three to six players including you. Here is how it begins.
-description: See how a private tabletop adventure begins at a home in Bentonville or Northwest Arkansas, what the guide brings, what the host provides, and who it suits.
+description: How a private D&D evening at home in Northwest Arkansas begins, what the guide brings, and how it’s prepared for beginners, birthdays, or a returning group.
 heroImage: images/experience-hero.webp
 heroArtwork: prepared-table
-aliases: [/for-your-table/]
+aliases: [/for-your-table/, /services/]
 toc: true
 showCta: true
 weight: 10
@@ -36,7 +36,7 @@ words, ask a question at any point, or pass a turn.
 I confirm what’s included before you decide. Depending on your group, that can
 mean:
 
-- An adventure written around the people coming
+- An adventure written around the people coming, in D&D or another system your group prefers
 - Ready-to-play characters, or help making your own
 - Rules guidance as questions come up
 - Maps, music, miniatures, and other details where they help the story
@@ -51,6 +51,26 @@ mean:
 Don’t buy equipment beforehand. I’ll tell you if anything is needed. When play
 begins, you sit down with your guests while I guide the story.
 
+## Prepared for your group
+
+It’s the same evening every time. What changes is how I prepare it.
+
+### For a first game
+
+I open with a choice anyone can answer, explain rules only when they matter,
+and give people time to ask a question or pass a turn.
+
+### For a birthday or reunion
+
+Tell me about the guest of honor or the reason you’re gathering. The story can
+nod to it without turning into a theme party. See
+[birthdays, reunions, and new neighbors]({{< relref "gatherings" >}}).
+
+### If the table wants more
+
+Every evening is a one-shot with a real ending. If your group wants another
+chapter, we can talk about a follow-up session or a regular schedule.
+
 ## Will this suit my group?
 
 **Mixed groups work well.** Some guests may know the rules by heart while
@@ -63,13 +83,14 @@ usually the one running the game, this is your chance to play.
 scene, describe a choice in one sentence, or pass a turn. Tell me ahead of
 time if someone would like more guidance or a quieter way to take part.
 
-**Occasions fit naturally.** A birthday, a reunion, friends visiting from out
-of town, a first get-together with new neighbors after a move to Northwest
-Arkansas, or an ordinary evening made memorable. The occasion doesn’t need a
-theme.
-
 **Some events need a different format.** A large public event, a drop-in
 crowd, a rules tournament, a children’s entertainment booking, or a party where
 the game is meant to stay in the background. If your plans look like that, say
 so when you write, and I’ll tell you honestly whether this would suit your
 guests.
+
+## Other requests
+
+I also consider team-building sessions and remote play. Tell me the group
+size, the venue or platform, and what you hope the session does, and I’ll tell
+you plainly whether it suits your group.
