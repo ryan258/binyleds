@@ -21,48 +21,63 @@ otherwise:
   Leave `INTAKE_CONTACT_EMAIL` unset to keep the address off the public site;
   error messages then ask the visitor to retry instead of pointing to an email.
 
-## December 3 cutover plan
+## December 10 cutover plan
 
-**Target: Thursday, December 3, 2026, full cutover.** The November 21 handoff
-did not happen. TJ manages `thestoryscape.com` in **Squarespace** and does
-not use Wix. A registry check on December 2 still listed Wix.com Ltd. as the
-registrar, `ns0`/`ns1.wixdns.net` as nameservers, **DNSSEC on**, no MX
-records, and a Wix 404 at the apex, so confirm where the domain's controls
-actually live before Thursday (first Wednesday step). The site launches like
-ryanleej.com: Cloudflare Pages, the Turnstile form with no public email,
-www redirected to the apex, and Zoho mail forwarding to Gmail. B2 images,
-registrar transfer, and Web Analytics follow after launch.
+Prepare Cloudflare DNS and Pages in TJ's account. The launch target is
+`https://thestoryscape.com/`, with a permanent redirect from `www`, the
+Turnstile consultation form with no public email address, and Zoho mail
+forwarding to Gmail. Start the registrar transfer after the Cloudflare zone is
+active and the site and mail pass their checks.
+
+TJ receives the generated public site files for Pages Direct Upload. Ryan can
+configure and deploy the managed consultation form from his own checkout
+through invited access to TJ's Cloudflare account. [Public site handoff](#build-the-standalone-upload)
+
+### Public checks on December 10, 2026
+
+| Check | Observed around 12:03 p.m. Central |
+| --- | --- |
+| Registration | Verisign lists Wix.com Ltd. (IANA 3817), with registration through September 14, 2028. |
+| Delegation | The `.com` registry returns `ns0.wixdns.net` and `ns1.wixdns.net`. Both `1.1.1.1` and `8.8.8.8` returned no DS record, as did the `.com` registry. |
+| Website | The apex has A records `185.230.63.107`, `185.230.63.171`, and `185.230.63.186`. The `www` CNAME is `cdn3.wixdns.net`. Both HTTPS endpoints returned Wix 404s. |
+| Mail | Both public resolvers returned no apex MX. The apex TXT query returned no records and `_dmarc` was absent on `1.1.1.1`. Verify the complete zone in Wix and the mailbox in Zoho. |
+
+Public checks do not show TJ's dashboard access, the assigned Cloudflare
+nameservers, or the deployed Pages revision. Export or capture the Wix zone
+under TJ's login before changing the delegation. [Verisign registry record](https://rdap.verisign.com/com/v1/domain/thestoryscape.com) ·
+[Wix DNS records](https://support.wix.com/en/article/managing-dns-records-in-your-wix-account)
 
 | TJ owns | Ryan helps with |
 | --- | --- |
-| Squarespace login, domain registration and renewals, DNSSEC and nameserver changes | Inventory current records and prepare the Cloudflare zone |
+| Wix login, domain registration and renewals, DNSSEC and nameserver changes | Inventory current records and prepare the Cloudflare zone |
 | Cloudflare account, DNS zone, Pages project, D1, Turnstile, and billing | Build, deploy, and configure the site using his own invited login |
 | Zoho Mail organization, mailbox, subscription, and recovery | Supply the setup steps and test mail and form notifications |
 | Public site content, inquiry access and retention, and ongoing mailbox checks | Show TJ the inbox and how to recover a saved inquiry |
 
-### Gate: DNSSEC must clear first
+### DNSSEC before changing nameservers
 
-Switching nameservers while the old DS record is still cached breaks the site
-for validating resolvers. The `.com` DS TTL is 86400 seconds, so the earliest
-safe switch is **24 hours after the DS record disappears**. Check it with:
+The old delegation was signed on December 2. Allow its 24-hour DS TTL to
+expire before changing nameservers. The December 10 check establishes that the
+DS was absent by about 12:03 p.m. Central. RDAP shows a December 9 change at
+4:08 p.m. Central, but does not identify what changed. If TJ has a timestamped
+confirmation of when the DS cleared, use that time plus 24 hours. Otherwise,
+use **after 12:05 p.m. Central on December 11** as the conservative switch time.
+Recheck for `NOERROR` with no DS answer immediately before switching.
 
 ```sh
-dig +short DS thestoryscape.com @a.gtld-servers.net
+dig +noall +comments +answer +authority DS thestoryscape.com @a.gtld-servers.net
 ```
 
-Empty output means the registry has removed it; start the 24-hour clock then.
-On December 2 the record (key tag 29620) was still present. If the gate is not
-met on Thursday, hold the switch; everything else below can still be done.
+[Cloudflare DNSSEC migration guidance](https://developers.cloudflare.com/dns/dnssec/#migrate-to-cloudflare-with-dnssec-active)
 
-### Wednesday, December 2
+### Before the switch
 
-- [ ] **Confirm the registration, then turn off DNSSEC.** In **Squarespace →
-  Domains**, check that `thestoryscape.com` is listed as a domain registered
-  there, not only connected. If so, TJ turns off DNSSEC there. If Squarespace
-  shows it only as connected or not at all, the registry's Wix record is the
-  real one and its DNSSEC and nameserver controls sit in that Wix account;
-  recover that login before going further. The 60-day lock from the
-  September 14 registration ended November 13, so a transfer is also possible.
+- [ ] **Confirm Wix access.** TJ opens **Domains → `thestoryscape.com` → Domain
+  Actions → Manage DNS records**. Confirm the custom nameserver control is
+  available, export or capture all DNS records and TTLs, and record any Wix
+  site assignment for rollback. If TJ cannot see the domain, recover access to
+  the Wix account that controls the registration.
+  [Wix Domains](https://manage.wix.com/account/domains)
 - [ ] **Confirm access.** TJ keeps MFA recovery codes and invites Ryan under
   his own Cloudflare login, and buys a Zoho plan with forwarding, such as Mail
   Lite: Zoho's help says new Free-plan accounts don't include it.
@@ -79,10 +94,11 @@ met on Thursday, hold the switch; everything else below can still be done.
   [Zoho domain setup](https://www.zoho.com/mail/how-to/setup-my-domain-with-zoho-mail.html)
   · [Zoho email forwarding](https://www.zoho.com/mail/help/email-forwarding.html)
 - [ ] **Prepare the Cloudflare zone.** Add the domain in TJ's account (full
-  setup). Compare the imported records line by line with the current DNS,
-  especially the Zoho records, and save a copy of the current records for
-  rollback. Keep
-  Cloudflare inbound Email Routing off.
+  setup). Record the two nameservers assigned on the zone's **Overview** page.
+  Compare imported records with the Wix export, including mail and service
+  verification records. Keep Cloudflare inbound Email Routing off when using
+  Zoho MX. After Cloudflare takes over, replace the old Wix web records at `@`
+  and `www` as part of Pages custom-domain setup.
   [Cloudflare DNS setup](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
 - [ ] **Provision the form.** Create production and preview D1 databases,
   apply the migrations, and set each environment marker
@@ -105,12 +121,15 @@ met on Thursday, hold the switch; everything else below can still be done.
   Submit a test inquiry. Verify Turnstile, the receipt, the D1 row, and
   `npm run inbox`. Notifications from the real domain wait for Thursday.
 
-### Thursday, December 3
+### Switch, connect, and verify
 
-- [ ] **Switch nameservers** once the gate is met. TJ opens **Squarespace → Domains →
-  thestoryscape.com → DNS → Domain Nameservers → Use Custom Nameservers** and
-  enters the two assigned Cloudflare nameservers.
-  [Squarespace nameserver steps](https://support.squarespace.com/hc/en-us/articles/4404183898125-Review-change-or-reset-your-domain-s-nameservers) Wait for the zone to show **Active**.
+- [ ] **Switch nameservers** once the DS cache window has elapsed and the
+  Cloudflare zone and Pages project are prepared. If Wix shows a site
+  assignment, unassign the domain just before the switch as Wix directs. In
+  **Wix → Domains → Domain Actions → Manage DNS records → Nameservers → Use
+  custom nameservers**, enter both assigned Cloudflare nameservers. Wait for
+  the zone to show **Active**. Wix says propagation can take up to 48 hours.
+  [Wix nameserver steps](https://support.wix.com/en/article/changing-nameserver-ns-records-for-a-wix-domain)
 - [ ] **Turn on notifications.** Onboard the domain in Cloudflare Email
   Service, add its records, and keep one SPF record per name that includes
   both Zoho and any Email Service requirement. Set `NOTIFICATION_FROM` to the
@@ -120,15 +139,40 @@ met on Thursday, hold the switch; everything else below can still be done.
   `PRODUCTION_URL=https://thestoryscape.com/`, the production site key, and
   `INTAKE_CONTACT_EMAIL` unset. Deploy to the production branch and keep the
   previous deployment ID for rollback.
-- [ ] **Connect domains.** Add `thestoryscape.com` and `www.thestoryscape.com`
-  as Pages custom domains. Add a Redirect Rule sending `www` to the apex with
-  a 301, as on ryanleej.com.
-  [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+- [ ] **Connect domains.** Under **Workers & Pages → project → Custom domains**,
+  add `thestoryscape.com` and `www.thestoryscape.com`. Resolve conflicts with the
+  imported Wix web records if the wizard flags them. When both names serve
+  HTTPS, create a Single Redirect with filter
+  `http.host eq "www.thestoryscape.com"`, dynamic target
+  `concat("https://thestoryscape.com", http.request.uri.path)`, status `301`,
+  and **Preserve query string** enabled. The `www` DNS record must be proxied
+  for the redirect rule to run.
+  [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) ·
+  [Single Redirect settings](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/)
 - [ ] **Accept the launch.** Submit one live inquiry: check the D1 row, the
   notification in Zoho and Gmail with Reply-To set to the sender, and
   authentication headers. Check HTTPS, the www redirect, canonical URLs,
   `robots.txt`, the sitemap, CSP, and that preview stays noindexed. Follow the
   [rollback checklist](#cutover-and-rollback-checklist) if needed.
+
+Run these public checks after the switch. Expect the assigned Cloudflare pair
+in the `.com` referral, `200` on the apex, a `301` with matching path and query
+on `www`, and Zoho MX values matching TJ's console.
+
+```sh
+dig +short NS thestoryscape.com @1.1.1.1
+dig +noall +authority NS thestoryscape.com @a.gtld-servers.net
+curl -sSI https://thestoryscape.com/
+curl -sSI 'https://www.thestoryscape.com/about/?cutover=1'
+dig +short MX thestoryscape.com @1.1.1.1
+```
+
+For a Pages release problem, roll back to a recorded good production deployment
+if one exists and keep D1 available. If the delegation itself fails and Wix
+registration is still in place, TJ can use **Reset to Wix** and restore the
+captured DNS records and former site assignment as needed. The baseline for both
+URLs was a Wix 404. Keep the old account and settings available during
+propagation.
 
 ### After launch
 
@@ -144,10 +188,13 @@ met on Thursday, hold the switch; everything else below can still be done.
   `static.cloudflareinsights.com` in `script-src` and
   `cloudflareinsights.com` in `connect-src`.
 - [ ] **Transfer registration to Cloudflare Registrar.** Once the site and mail
-  pass their checks, TJ unlocks the domain in Squarespace, requests the transfer code,
-  and enters it privately in their own Cloudflare account. TJ approves the
-  charge, checks renewal settings, and rechecks HTTPS and mail.
-  [Squarespace transfer steps](https://support.squarespace.com/hc/en-us/articles/205812338-Transfer-a-domain-away-from-Squarespace)
+  pass their checks and the zone is active, TJ checks eligibility, unlocks the
+  domain in Wix, and uses **Domain Actions → Transfer away from Wix**. Enter
+  the emailed authorization code privately in **Cloudflare → Domain
+  Registration → Transfer Domains** and review the fee and renewal settings.
+  Wix says completion usually takes up to seven days. Recheck HTTPS and mail
+  after the registrar changes, then enable DNSSEC through Cloudflare.
+  [Wix transfer steps](https://support.wix.com/en/article/transferring-your-wix-domain-away-from-wix-2477749)
   · [Cloudflare transfer requirements](https://developers.cloudflare.com/registrar/get-started/transfer-domain-to-cloudflare/)
 - [ ] **Close the handoff.** TJ confirms access to the site, mailbox, and
   billing from their own login. Hand over the generated site, third-party
@@ -162,21 +209,23 @@ Run this from the repository root.
 npm run export:tj
 ```
 
-The command creates `.local/handoff/thestoryscape-pages.zip` with `index.html`
-at the archive root. It builds for `https://thestoryscape.com/` with
+The command creates `.local/handoff/thestoryscape-pages.zip`. The ZIP is the
+portable copy of the public folder, with `index.html` at its root. To hand over
+a folder, extract the ZIP into an empty folder named `public`. It builds for
+`https://thestoryscape.com/` with
 `tj@thestoryscape.com` as the contact address and keeps HTML, CSS, and
 JavaScript readable. It checks the exact build inventory and includes only the
 client site and the three third-party license notices. A successful run replaces
 the previous ZIP. Keep a copy of the deployed ZIP for rollback.
 
 Once the mailbox works and TJ has reviewed the public contact copy, drag the
-ZIP directly into TJ's Pages **Direct Upload** project. Check the rights for
+public folder or its ZIP into TJ's Pages **Direct Upload** project. Check the rights for
 any included artwork before external use. [Reuse policy](../REUSE.md) ·
 [Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/)
 
 This static ZIP displays an email contact and leaves the form disabled. It is
 the fallback if the form cannot launch; the
-[December 3 plan](#december-3-cutover-plan) deploys the Cloudflare form build
+[December 10 plan](#december-10-cutover-plan) deploys the Cloudflare form build
 with Wrangler instead. Git integration would require a new Pages project.
 
 ## Daily use and recovery
@@ -253,10 +302,9 @@ duplicate after the lease expires. Match duplicates by inquiry ID.
 
 ## Site decisions still needed before launch
 
-- `thestoryscape.com` is managed in TJ's Squarespace account; the registry
-  listed Wix.com Ltd. with no live site on 2026-12-02. `hugo.yaml` still uses
-  a placeholder base URL for the exemplar; the Cloudflare build sets the real
-  origin.
+- Confirm TJ's Wix and Cloudflare dashboard access and the Pages production
+  project. `hugo.yaml` uses a placeholder base URL for the exemplar. The
+  Cloudflare build sets the real origin.
 - Public contact address, verified notification sender, verified operator
   recipient, and a distinct verified preview recipient.
 - Real Turnstile widgets for production and deployed preview hostnames.

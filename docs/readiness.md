@@ -69,7 +69,7 @@ tested.
 
 ## Owner facts and external acceptance
 
-The [December 3 cutover plan](site-operations.md#december-3-cutover-plan)
+The [December 10 cutover plan](site-operations.md#december-10-cutover-plan)
 targets Cloudflare Pages in TJ's account, with TJ owning the domain, billing,
 and Zoho mailbox. The release takes inquiries through the form with no
 public email address; the static ZIP remains the fallback.

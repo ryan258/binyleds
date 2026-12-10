@@ -54,9 +54,8 @@ Netlify production command selects Netlify Forms and requires a real
 GitHub Pages is configured as a static staging mirror with intake disabled.
 These are repository settings; the active host and intake status are unverified.
 See [site operations](docs/site-operations.md) for configuration and recovery.
-The [December 3 cutover plan](docs/site-operations.md#december-3-cutover-plan)
-records the tentative Cloudflare move and client-owned domain, billing, and
-Zoho mailbox.
+The [December 10 cutover plan](docs/site-operations.md#december-10-cutover-plan)
+records the Wix-to-Cloudflare move and TJ's domain, billing, and Zoho setup.
 
 Wayfarer Table always builds with intake disabled; the general build wrapper
 rejects any other backend for the remote profile because the demo's privacy
