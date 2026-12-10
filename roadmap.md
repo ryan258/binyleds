@@ -8,11 +8,14 @@ and enhancement registers.
 
 ## Current local foundation
 
-The repository contains a theme-free Hugo site locked to the dark theme, a
-streamlined 7-section homepage funnel with 5-item navigation, consolidated
-subpages (`/for-your-table/` and `/services/` aliased into `/experience/`, and
+The repository contains a theme-free Hugo site locked to the dark theme, an
+8-section homepage funnel with 5-item navigation, consolidated subpages
+(`/for-your-table/` and `/services/` aliased into `/experience/`, and
 `/gatherings/` as a focused editorial page), D&D and tabletop framing with a
-footer trademark notice, module contracts (`services` `extended` and `other`
+footer trademark notice, a progressive-enhancement interactive layer
+(`assets/js/octane.js` and `assets/scss/_octane.scss` adding a scroll interlude,
+draggable principle cards, adventure card tilt/marquee, NWA town map, and
+corner d20 prompt roller), module contracts (`services` `extended` and `other`
 variants) and a local workshop, three build profiles, a Storyscape brand kit
 with responsive artwork, polished client-facing copy (with public AI-generation
 notices and demo banners removed), and shared inquiry rules (requiring only

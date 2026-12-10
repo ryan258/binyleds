@@ -43,8 +43,10 @@ it appears.
 Background hero scenes (`images/home-hero.webp`, `images/about-hero.webp`,
 `images/experience-hero.webp`, `images/for-your-table-hero.webp`, and
 `images/how-it-works-hero.webp`) are layered via `--hero-photo` on `.home-hero`
-and `.page-hero` (`0.22` opacity in dark mode, `0.1` in light mode), and
-`images/closing-cta-bg.webp` backs `.closing-cta`. Seamless `.webp` material
+and `.page-hero` (`0.22` opacity in dark mode, `0.1` in light mode),
+`images/storyscape/tavern-1600.webp` provides the homepage scroll-crossfade
+tavern twin of `home-hero.webp`, and `images/closing-cta-bg.webp` backs
+`.closing-cta`. Seamless `.webp` material
 textures (`texture-canvas-grain.webp`, `texture-cartography-lines.webp`,
 `texture-linen-weave.webp`, `texture-walnut-grain.webp`, `texture-forest-felt.webp`,
 and `texture-parchment.webp`) are mapped by section role in

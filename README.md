@@ -75,7 +75,7 @@ applying remote migrations, or modifying a live database. Those remain owner act
 | Registry and content contracts | `data/modules.yaml`, `data/module_schema.json` |
 | Templates and schema enforcement | `layouts/`, especially `sections/render.html` and `sections/validate.html` |
 | Shared form limits and choices | `data/intake.json` |
-| Theme, focus, material textures, responsive layout | `assets/scss/`, `assets/js/site.js` |
+| Theme, focus, material textures, interactive accents, responsive layout | `assets/scss/`, `assets/js/site.js`, `assets/js/octane.js` |
 | Inquiry validation and storage | `lib/intake.mjs`, `functions/api/consultation.js` |
 | Environment isolation and operator access | `lib/environment.mjs`, `lib/operator.mjs`, `functions/api/inbox.js` |
 | Notification contract and retry | `lib/notifications.mjs`, `functions/api/notifications.js` |

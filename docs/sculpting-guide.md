@@ -1,6 +1,6 @@
 # Sculpting a specialist site
 
-The Storyscape homepage assembles 7 sections from a registry of 18 modules.
+The Storyscape homepage assembles 8 sections from a registry of 18 modules.
 To build a smaller site, select the sections that serve its offer and adapt
 the copy and identity. Wayfarer Table is a fictional example with four
 homepage sections and a separate identity.
