@@ -43,14 +43,14 @@ def upload_files(site: Path) -> dict[str, Path]:
         if path.is_file():
             files[path.relative_to(site).as_posix()] = path
 
-    for extension in ("css", "js"):
-        pattern = rf"assets/{extension}/storyscape\.[0-9a-f]{{64}}\.{extension}"
+    for stem, extension in (("storyscape", "css"), ("storyscape", "js"), ("octane", "js")):
+        pattern = rf"assets/{extension}/{stem}\.[0-9a-f]{{64}}\.{extension}"
         matches = [name for name in files if re.fullmatch(pattern, name)]
         if len(matches) != 1:
-            raise ValueError(f"Expected one fingerprinted Storyscape {extension.upper()} file")
+            raise ValueError(f"Expected one fingerprinted {stem} {extension.upper()} file")
         name = matches[0]
         digest = hashlib.sha256(files[name].read_bytes()).hexdigest()
-        if name != f"assets/{extension}/storyscape.{digest}.{extension}":
+        if name != f"assets/{extension}/{stem}.{digest}.{extension}":
             raise ValueError(f"Asset fingerprint does not match: {name}")
         expected.add(name)
 
